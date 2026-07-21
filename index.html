@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aziz Nur Ashidiq — Mobile Developer</title>
+  <meta name="description" content="Ajis · Android (Kotlin) & Flutter developer building POS, booking, and warehouse apps that real businesses run on.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Pre-hide hero for the load choreography — only when motion is allowed.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("anim");
+    }
+  </script>
+  <noscript><style>.anim .anim-hide { visibility: visible !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="bg-layer" aria-hidden="true"></div>
+
+  <header class="topbar anim-hide">
+    <a class="topbar__brand" href="#top">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      ajis<span class="topbar__brand-dim">.mobile</span>
+    </a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="topbar__actions">
+      <button id="debug-toggle" class="toggle mono" type="button" aria-pressed="false"
+              title="Show layout bounds, every Flutter dev knows this one">
+        debugPaint
+      </button>
+      <button id="theme-toggle" class="toggle" type="button" aria-label="Switch color theme">
+        <span class="toggle__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO — full-bleed typographic ============ -->
+    <section class="hero" id="top" data-bg-light="#EEF1F7" data-bg-dark="#12151F">
+      <div class="hero__main">
+        <div class="hero__intro">
+          <p class="eyebrow mono anim-hide">Aziz Nur Ashidiq · “Ajis” · Pontianak, Indonesia <span class="eyebrow__utc">UTC+7</span></p>
+          <h1 class="hero__title anim-hide">
+            <span class="hero__row">I build the screens</span>
+            <span class="hero__row hero__row--accent">businesses run on.</span>
+          </h1>
+          <p class="hero__lede anim-hide">
+            Mobile developer working in <strong>Kotlin</strong> and <strong>Flutter</strong>.
+            Right now I’m building the front end of a SaaS point-of-sale at Tachyon Tech Labs:
+            the cashier, inventory, and booking screens people actually use, on phones and tablets.
+          </p>
+          <div class="hero__cta anim-hide">
+            <a class="btn btn--primary" data-magnetic href="#projects">See the work</a>
+            <a class="btn btn--ghost mono" data-magnetic href="mailto:vivoy51577@gmail.com">vivoy51577@gmail.com</a>
+          </div>
+        </div>
+
+        <!-- Signature: a small working app, because the medium is the message -->
+        <div class="hero__device anim-hide" aria-label="Interactive demo: a small app about me. Use the tabs to switch screens.">
+          <div class="phone">
+            <div class="phone__statusbar mono">
+              <span id="phone-clock">--:--</span>
+              <span class="phone__statusbar-right"><span class="phone__net" aria-hidden="true"></span> WIB</span>
+            </div>
+            <div class="phone__screen">
+              <div class="phone__page is-active" id="phone-page-now" role="tabpanel" aria-label="Now">
+                <p class="phone__label mono">// now building</p>
+                <p class="phone__big">SaaS POS</p>
+                <p class="phone__small">Flutter front end at Tachyon Tech Labs: cashier, transactions, inventory, roles &amp; booking.</p>
+                <p class="phone__status"><span class="pulse" aria-hidden="true"></span> in production, ongoing</p>
+              </div>
+              <div class="phone__page" id="phone-page-stack" role="tabpanel" aria-label="Stack" hidden>
+                <p class="phone__label mono">// daily drivers</p>
+                <ul class="phone__list">
+                  <li><span class="mono">Kotlin</span> Android native</li>
+                  <li><span class="mono">Flutter</span> cross-platform</li>
+                  <li><span class="mono">REST</span> API integration</li>
+                  <li><span class="mono">Git</span> + Agile teams</li>
+                </ul>
+              </div>
+              <div class="phone__page" id="phone-page-reach" role="tabpanel" aria-label="Reach me" hidden>
+                <p class="phone__label mono">// reach me</p>
+                <ul class="phone__list phone__list--links">
+                  <li><a href="mailto:vivoy51577@gmail.com">Email</a></li>
+                  <li><a href="https://github.com/Deterlicious" target="_blank" rel="noopener">GitHub</a></li>
+                  <li><a href="https://www.linkedin.com/in/aziz-nur-ashidiq-466b39218/" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="phone__tabbar" role="tablist" aria-label="Demo app screens">
+              <button class="phone__tab is-active" role="tab" aria-selected="true" data-page="now">Now</button>
+              <button class="phone__tab" role="tab" aria-selected="false" data-page="stack">Stack</button>
+              <button class="phone__tab" role="tab" aria-selected="false" data-page="reach">Reach me</button>
+            </div>
+          </div>
+          <p class="hero__device-hint mono">↑ tap around, it works</p>
+        </div>
+      </div>
+      <p class="hero__scroll mono anim-hide" aria-hidden="true">scroll <span class="hero__scroll-arrow">↓</span></p>
+    </section>
+
+    <!-- ============ MARQUEE — full-bleed, velocity-reactive ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__inner">Kotlin · Flutter · Dart · REST API · POS · Booking · Warehouse · Responsive UI · Reusable components · Clean architecture&nbsp;·&nbsp;</span>
+        <span class="marquee__inner">Kotlin · Flutter · Dart · REST API · POS · Booking · Warehouse · Responsive UI · Reusable components · Clean architecture&nbsp;·&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT — contained, for reading ============ -->
+    <section class="section" id="about" data-bg-light="#E4EAF6" data-bg-dark="#161C2E">
+      <div class="section__head">
+        <h2 class="section__title">About</h2>
+        <p class="section__kicker mono">who’s shipping this</p>
+      </div>
+      <div class="about">
+        <div class="about__portrait">
+          <img class="about__photo" src="assets/ajis.jpg" width="800" height="1000"
+               alt="Aziz Nur Ashidiq standing on a beach in a black denim jacket, looking at the camera.">
+          <p class="about__portrait-note mono">// offline mode</p>
+        </div>
+        <div class="about__body">
+          <p>
+            I build mobile apps people use to run a business, not to pass the time. Right now that’s a
+            multi-tenant POS in <strong>Flutter</strong>: the kind of software where a frozen screen
+            means a real queue at a real cash register.
+          </p>
+          <p>
+            I learned Android the structured way, through <strong>Bangkit Academy</strong>: Kotlin,
+            Jetpack, clean architecture. That grounding still shapes how I work. I pull
+            <strong>reusable components</strong> out early so features stay consistent, I make a layout
+            hold from a 5-inch phone to a tablet, and I treat <strong>API integration</strong> as part
+            of the design, loading states, validation, and the failure paths nobody likes to draw.
+          </p>
+          <p>
+            The parts I enjoy are the unglamorous ones. A screen that never freezes mid-transaction. A
+            form that says exactly what went wrong. Code the next developer can read without cursing my
+            name. On the side I’m finishing a bachelor’s in Information Systems at Universitas Terbuka
+            while working full-time.
+          </p>
+        </div>
+        <dl class="about__facts">
+          <div><dt class="mono">Based in</dt><dd>Pontianak, ID</dd></div>
+          <div><dt class="mono">Role</dt><dd>Mobile Developer @ Tachyon Tech Labs</dd></div>
+          <div><dt class="mono">Since</dt><dd>Dec 2025</dd></div>
+          <div><dt class="mono">Focus</dt><dd>Android · iOS · Flutter · SaaS</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS — full-bleed rows ============ -->
+    <section class="section section--bleed" id="skills" data-bg-light="#EEF1F7" data-bg-dark="#12151F">
+      <div class="shell">
+        <div class="section__head">
+          <h2 class="section__title">Skills</h2>
+          <p class="section__kicker mono">honest inventory, no padding</p>
+        </div>
+      </div>
+
+      <div class="skillrows">
+        <div class="skillrow">
+          <h3 class="skillrow__name">Languages &amp; frameworks</h3>
+          <ul class="chips">
+            <li class="chip chip--core">Kotlin</li>
+            <li class="chip chip--core">Flutter</li>
+            <li class="chip chip--core">Dart</li>
+            <li class="chip">Android SDK</li>
+            <li class="chip">Android Jetpack</li>
+          </ul>
+        </div>
+        <div class="skillrow">
+          <h3 class="skillrow__name">Concepts</h3>
+          <ul class="chips">
+            <li class="chip">Responsive UI</li>
+            <li class="chip">Reusable component architecture</li>
+            <li class="chip">REST API integration</li>
+            <li class="chip">Client-side validation</li>
+            <li class="chip">Real-time data flows</li>
+            <li class="chip">Clean architecture</li>
+            <li class="chip">ML output integration</li>
+          </ul>
+        </div>
+        <div class="skillrow">
+          <h3 class="skillrow__name">Tools &amp; workflow</h3>
+          <ul class="chips">
+            <li class="chip">Android Studio</li>
+            <li class="chip">VS Code</li>
+            <li class="chip">Git &amp; GitHub</li>
+            <li class="chip">Agile</li>
+            <li class="chip">Debugging</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS — pinned horizontal swipe (desktop) ============ -->
+    <section class="section section--bleed" id="projects" data-bg-light="#DCE4F4" data-bg-dark="#1B2340">
+      <div class="shell">
+        <div class="section__head">
+          <h2 class="section__title">Projects</h2>
+          <p class="section__kicker mono">swipe through, like app pages</p>
+        </div>
+      </div>
+
+      <div class="projects-viewport">
+        <div class="projects-track">
+
+          <!-- Panel 1 -->
+          <article class="project project-panel">
+            <div class="project__device">
+              <div class="mini-phone" aria-hidden="true">
+                <div class="mini-phone__bar"></div>
+                <div class="mini-phone__mock mini-phone__mock--pos">
+                  <div class="mock-row mock-row--header"></div>
+                  <div class="mock-grid">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="mock-row"></div>
+                  <div class="mock-row mock-row--short"></div>
+                  <div class="mock-total mono">TOTAL</div>
+                </div>
+              </div>
+              <p class="project__mock-note mono">illustrative mock · real screenshots to come</p>
+            </div>
+            <div class="project__body">
+              <p class="project__meta mono">Tachyon Tech Labs · Dec 2025 – present · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>in progress</span></p>
+              <h3 class="project__title">SaaS POS · Booking · Warehouse</h3>
+              <p class="project__problem">
+                A multi-tenant SaaS suite for small businesses: point-of-sale, booking, and warehouse
+                stock. One backend, many tenants, and a UI that has to feel right on both a phone and a tablet.
+              </p>
+              <ul class="project__points">
+                <li><strong>My role:</strong> mobile developer on the Flutter front end, covering the cashier, transactions, inventory, users, roles, and booking modules.</li>
+                <li>One Flutter codebase, shipped to both <strong>Android and iPhone</strong>, on phones and tablets.</li>
+                <li><strong>Stack:</strong> Flutter, Dart, REST API, Git.</li>
+                <li>Integrated backend APIs end-to-end; app stability improved and downtime dropped by roughly <strong>20%</strong>.</li>
+                <li>Turned a multi-tenant database into working UI and cut screen loading by roughly <strong>30%</strong>.</li>
+                <li>Built the modular, reusable component set the team now ships new features with.</li>
+              </ul>
+              <p class="project__links mono">
+                <span class="tag">private repo · client work in active development</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 2 -->
+          <article class="project project-panel">
+            <div class="project__device">
+              <div class="mini-phone" aria-hidden="true">
+                <div class="mini-phone__bar"></div>
+                <div class="mini-phone__mock mini-phone__mock--quiz">
+                  <div class="mock-row mock-row--header"></div>
+                  <div class="mock-card"></div>
+                  <div class="mock-option"></div>
+                  <div class="mock-option mock-option--picked"></div>
+                  <div class="mock-option"></div>
+                  <div class="mock-score mono">SCORE</div>
+                </div>
+              </div>
+              <p class="project__mock-note mono">illustrative mock · real screenshots to come</p>
+            </div>
+            <div class="project__body">
+              <p class="project__meta mono">Bangkit Capstone · Oct – Dec 2024</p>
+              <h3 class="project__title">Sign Master</h3>
+              <p class="project__problem">
+                A sign-language learning app for the deaf and hard-of-hearing community and the
+                people around them. It pairs ML gesture recognition with structured lessons,
+                built by a cross-functional Bangkit capstone team.
+              </p>
+              <ul class="project__points">
+                <li><strong>My role:</strong> Android developer. I built the quiz module in Kotlin and wired it to the backend API.</li>
+                <li><strong>Stack:</strong> Kotlin, Android Jetpack, REST API, ML model output integration.</li>
+                <li>Implemented scoring, quiz retry, and a VIP subscription feature.</li>
+                <li>Wired machine-learning model output into the learning material UI.</li>
+              </ul>
+              <p class="project__links mono">
+                <a class="tag tag--link" href="https://github.com/Bangkit-Capstone-Project-C242-PS363" target="_blank" rel="noopener">GitHub org ↗</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 3: GitHub CTA -->
+          <article class="project-panel project-panel--more">
+            <p class="mono project-panel__more-kicker">// and the rest</p>
+            <a class="project-panel__more-link" data-magnetic href="https://github.com/Deterlicious" target="_blank" rel="noopener">
+              More on GitHub ↗
+            </a>
+            <p class="project-panel__more-note">Experiments, coursework, and whatever I’m taking apart this month.</p>
+          </article>
+
+        </div>
+      </div>
+      <div class="projects-dots" aria-hidden="true">
+        <span class="projects-dot is-active"></span>
+        <span class="projects-dot"></span>
+        <span class="projects-dot"></span>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE — contained ============ -->
+    <section class="section" id="experience" data-bg-light="#E9EDF7" data-bg-dark="#151A29">
+      <div class="section__head">
+        <h2 class="section__title">Experience &amp; education</h2>
+        <p class="section__kicker mono">newest first</p>
+      </div>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <p class="timeline__when mono">Dec 2025 – now</p>
+          <div>
+            <h3 class="timeline__what">Mobile Developer · Tachyon Tech Labs <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
+            <p class="timeline__detail">Full-time. Flutter front end for a SaaS POS platform, with the architecture kept scalable for hundreds of simultaneous users.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when mono">2025 – now</p>
+          <div>
+            <h3 class="timeline__what">B.S. Information Systems · Universitas Terbuka</h3>
+            <p class="timeline__detail">In progress, alongside full-time work.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when mono">May – Dec 2024</p>
+          <div>
+            <h3 class="timeline__what">Android Developer Path · Bangkit Academy 2024 Batch 2</h3>
+            <p class="timeline__detail">By Google, GoTo &amp; Traveloka. Intensive Kotlin + Jetpack training, clean architecture, capstone with a cross-functional team.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when mono">2022 – 2025</p>
+          <div>
+            <h3 class="timeline__what">D3 Informatics · Politeknik Negeri Pontianak</h3>
+            <p class="timeline__detail">A.Md.Kom.</p>
+          </div>
+        </li>
+      </ol>
+
+      <details class="certs">
+        <summary class="certs__summary mono">Certifications &amp; training (9)</summary>
+        <ul class="certs__list">
+          <li>Bangkit Academy 2024 · Android Developer Path</li>
+          <li>Junior Mobile Programmer · VSGA, Digital Talent Scholarship 2024</li>
+          <li>Dicoding · Belajar Fundamental Aplikasi Android</li>
+          <li>Dicoding · Belajar Membuat Aplikasi Android untuk Pemula</li>
+          <li>Dicoding · Memulai Pemrograman dengan Kotlin</li>
+          <li>Dicoding · Belajar Penerapan Machine Learning untuk Android</li>
+          <li>Dicoding · Belajar Dasar AI</li>
+          <li>Hacktiv8 · AI Productivity &amp; AI API Integration for Developers</li>
+          <li>ID Camp · AI Multi Platform Developer</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ============ CONTACT — full-bleed dark finale ============ -->
+    <section class="section--contact" id="contact" data-bg-light="#131722" data-bg-dark="#0B0E16">
+      <div class="contact-final">
+        <p class="contact-final__kicker mono">// open to mobile roles &amp; freelance</p>
+        <h2 class="contact__title">
+          <span class="contact__row">Building something mobile?</span>
+          <span class="contact__row">My inbox is open.</span>
+        </h2>
+        <a class="contact__mega" data-magnetic href="mailto:vivoy51577@gmail.com">vivoy51577@gmail.com</a>
+        <div class="contact__links">
+          <a class="btn btn--contact" data-magnetic href="https://github.com/Deterlicious" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn--contact" data-magnetic href="https://www.linkedin.com/in/aziz-nur-ashidiq-466b39218/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <footer class="footer">
+        <p class="mono">© <span id="year"></span> Aziz Nur Ashidiq. Hand-built with HTML, CSS &amp; JS, animated with GSAP + Lenis.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>

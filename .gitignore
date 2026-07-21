@@ -1,0 +1,10 @@
+# Local dev / tooling
+.claude/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
