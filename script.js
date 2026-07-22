@@ -34,13 +34,6 @@
     if (motionOK) buildBackgroundJourney(); // re-tween backdrop with new palette
   });
 
-  /* ---------- debugPaintSizeEnabled — the Flutter dev's easter egg ---------- */
-  var debugBtn = document.getElementById("debug-toggle");
-  debugBtn.addEventListener("click", function () {
-    var on = document.body.classList.toggle("debug-bounds");
-    debugBtn.setAttribute("aria-pressed", String(on));
-  });
-
   /* ---------- Phone demo: tab navigation ---------- */
   var tabs = document.querySelectorAll(".phone__tab");
   var pages = {

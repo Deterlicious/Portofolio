@@ -17,7 +17,6 @@
   --accent-ink:#FFFFFF;
   --signal:    #E8590C;  /* sparing: "live / in progress" only */
   --line:      #C9D0DF;
-  --debug:     #00B5CE;  /* Flutter layout-bounds cyan */
 
   /* Contact finale is dark in BOTH themes — fixed colors, chosen not inherited */
   --final-fg:     #F2F4FA;
@@ -147,12 +146,6 @@ html.anim .anim-hide { visibility: hidden; }
 .char, .word { display: inline-block; will-change: transform; }
 .hero__row, .contact__row { display: block; }
 
-/* ---------- debugPaintSizeEnabled easter egg ---------- */
-body.debug-bounds *:not(script):not(style) {
-  outline: 1px solid color-mix(in srgb, var(--debug) 65%, transparent) !important;
-  outline-offset: -1px;
-}
-
 /* ---------- Topbar ---------- */
 .topbar {
   position: sticky;
@@ -217,10 +210,6 @@ body.debug-bounds *:not(script):not(style) {
   transition: color 0.15s, border-color 0.15s;
 }
 .toggle:hover { color: var(--ink); border-color: var(--muted); }
-.toggle[aria-pressed="true"] {
-  color: var(--debug);
-  border-color: var(--debug);
-}
 
 #theme-toggle { padding: 0.35rem 0.6rem; line-height: 0; }
 .toggle__icon {
