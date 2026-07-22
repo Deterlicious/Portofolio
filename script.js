@@ -84,6 +84,184 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* ==================================================================
+     Sign Master — interactive UI prototype (works with or without motion)
+     Real app screenshots + tappable hotspots that navigate between screens.
+     ================================================================== */
+  (function () {
+    var modal = document.getElementById("sm-modal");
+    if (!modal) return;
+    var screenImg = document.getElementById("sm-screen");
+    var hotLayer = document.getElementById("sm-hotspots");
+    var backBtn = document.getElementById("sm-back");
+    var homeBtn = document.getElementById("sm-home");
+    var base = "assets/signmaster/";
+
+    // Bottom navigation bar (5 tabs), reused on the main screens
+    function nav() {
+      return ["home", "study", "translate", "quizlist", "profile"].map(function (to, i) {
+        return { x: i * 20, y: 88, w: 20, h: 12, to: to };
+      });
+    }
+
+    // Each screen: its image + hotspots as [x, y, w, h] in % of the 412x713 screen
+    var S = {
+      login: { img: "login.png", spots: [
+        { x: 4, y: 61, w: 92, h: 9, to: "home" },
+        { x: 58, y: 72, w: 34, h: 5, to: "signup" },
+        { x: 1, y: 1, w: 14, h: 7, to: "__close" }
+      ] },
+      signup: { img: "signup.png", spots: [
+        { x: 1, y: 1, w: 14, h: 7, to: "login" },
+        { x: 4, y: 61, w: 92, h: 9, to: "home" },
+        { x: 56, y: 72, w: 36, h: 5, to: "login" }
+      ] },
+      home: { img: "home.png", spots: [
+        { x: 14, y: 12, w: 23, h: 16, to: "translate" },
+        { x: 38, y: 12, w: 23, h: 16, to: "scan" },
+        { x: 62, y: 12, w: 23, h: 16, to: "study" },
+        { x: 4, y: 34, w: 82, h: 32, to: "news" }
+      ].concat(nav()) },
+      study: { img: "study.png", spots: [
+        { x: 3, y: 30, w: 94, h: 13, to: "materiallist" },
+        { x: 3, y: 44, w: 94, h: 13, to: "materiallist" },
+        { x: 3, y: 58, w: 94, h: 13, to: "materiallist" },
+        { x: 3, y: 72, w: 94, h: 12, to: "materiallist" }
+      ].concat(nav()) },
+      materiallist: { img: "material-list.png", spots: [
+        { x: 1, y: 1, w: 14, h: 7, to: "study" },
+        { x: 18, y: 10, w: 64, h: 20, to: "materialdetail" },
+        { x: 2, y: 32, w: 96, h: 9, to: "materialdetail" },
+        { x: 2, y: 41, w: 96, h: 9, to: "materialdetail" },
+        { x: 2, y: 50, w: 96, h: 9, to: "materialdetail" },
+        { x: 2, y: 59, w: 96, h: 9, to: "materialdetail" },
+        { x: 2, y: 68, w: 96, h: 9, to: "materialdetail" }
+      ] },
+      materialdetail: { img: "material-detail.png", spots: [
+        { x: 3, y: 2, w: 18, h: 10, to: "materiallist" }
+      ] },
+      translate: { img: "translate.png", spots: [
+        { x: 78, y: 63, w: 17, h: 9, to: "scan" }
+      ].concat(nav()) },
+      scan: { img: "scan.png", spots: [
+        { x: 3, y: 2, w: 18, h: 10, to: "home" }
+      ] },
+      quizlist: { img: "quiz-list.png", spots: [
+        { x: 3, y: 28, w: 29, h: 20, to: "quizmenu" },
+        { x: 35, y: 28, w: 29, h: 20, to: "quizmenu" },
+        { x: 67, y: 28, w: 29, h: 20, to: "quizmenu" },
+        { x: 3, y: 50, w: 29, h: 20, to: "quizmenu" },
+        { x: 35, y: 50, w: 29, h: 20, to: "quizmenu" },
+        { x: 67, y: 50, w: 29, h: 20, to: "quizmenu" }
+      ].concat(nav()) },
+      quizmenu: { img: "quiz-menu.png", spots: [
+        { x: 3, y: 2, w: 18, h: 10, to: "quizlist" },
+        { x: 5, y: 44, w: 90, h: 11, to: "quizquestion" },
+        { x: 5, y: 57, w: 90, h: 11, to: "study" }
+      ] },
+      quizquestion: { img: "quiz-question.png", spots: [
+        { x: 1, y: 1, w: 14, h: 7, to: "quizmenu" },
+        { x: 7, y: 74, w: 42, h: 9, to: "quizresult" },
+        { x: 51, y: 74, w: 42, h: 9, to: "quizresult" },
+        { x: 7, y: 84, w: 42, h: 9, to: "quizresult" },
+        { x: 51, y: 84, w: 42, h: 9, to: "quizresult" }
+      ] },
+      quizresult: { img: "quiz-result.png", spots: [
+        { x: 28, y: 61, w: 44, h: 11, to: "quizlist" },
+        { x: 28, y: 73, w: 44, h: 11, to: "home" }
+      ] },
+      profile: { img: "profile.png", spots: [
+        { x: 3, y: 36, w: 94, h: 9, to: "editprofile" },
+        { x: 3, y: 69, w: 55, h: 8, to: "login" }
+      ].concat(nav()) },
+      editprofile: { img: "edit-profile.png", spots: [
+        { x: 1, y: 1, w: 14, h: 7, to: "profile" },
+        { x: 4, y: 78, w: 92, h: 10, to: "profile" }
+      ] },
+      news: { img: "news.png", spots: [
+        { x: 1, y: 1, w: 14, h: 7, to: "home" }
+      ] }
+    };
+
+    var stack = [];
+    var current = null;
+    var lastFocus = null;
+
+    function render(key) {
+      var scr = S[key];
+      if (!scr) return;
+      current = key;
+      screenImg.src = base + scr.img;
+      hotLayer.innerHTML = "";
+      scr.spots.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "sm-hotspot";
+        b.style.left = s.x + "%";
+        b.style.top = s.y + "%";
+        b.style.width = s.w + "%";
+        b.style.height = s.h + "%";
+        b.setAttribute("aria-label", s.to === "__close" ? "Close" : "Open " + s.to);
+        b.addEventListener("click", function () { go(s.to); });
+        hotLayer.appendChild(b);
+      });
+      hotLayer.classList.remove("reveal");
+      void hotLayer.offsetWidth; // restart the tap-hint animation
+      hotLayer.classList.add("reveal");
+      backBtn.disabled = stack.length === 0;
+    }
+
+    function go(to) {
+      if (to === "__close") { close(); return; }
+      if (!S[to]) return;
+      stack.push(current);
+      render(to);
+    }
+    function back() {
+      if (!stack.length) return;
+      render(stack.pop());
+    }
+    function goHome() {
+      stack = [];
+      render("home");
+    }
+
+    function open() {
+      lastFocus = document.activeElement;
+      stack = [];
+      render("login");
+      modal.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      if (window.__lenis) { try { window.__lenis.stop(); } catch (e) {} }
+      homeBtn.focus();
+    }
+    function close() {
+      modal.hidden = true;
+      document.documentElement.style.overflow = "";
+      if (window.__lenis) { try { window.__lenis.start(); } catch (e) {} }
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    document.querySelectorAll("[data-sm-open]").forEach(function (el) {
+      el.addEventListener("click", open);
+    });
+    modal.querySelectorAll("[data-sm-close]").forEach(function (el) {
+      el.addEventListener("click", close);
+    });
+    backBtn.addEventListener("click", back);
+    homeBtn.addEventListener("click", goHome);
+    document.addEventListener("keydown", function (e) {
+      if (modal.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "Backspace") { e.preventDefault(); back(); }
+    });
+
+    // Warm up the most-visited screens
+    ["home.png", "study.png", "quiz-list.png", "quiz-question.png", "profile.png"].forEach(function (f) {
+      var i = new Image(); i.src = base + f;
+    });
+  })();
+
+  /* ==================================================================
      Motion layer — everything below is skipped for reduced motion
      ================================================================== */
   if (!motionOK) return;
@@ -102,6 +280,7 @@
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis; // let the prototype modal pause/resume scrolling
   }
 
   // Anchor links scroll through Lenis so the backdrop tween rides along.

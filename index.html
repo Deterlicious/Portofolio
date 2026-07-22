@@ -259,18 +259,14 @@
           <!-- Panel 2 -->
           <article class="project project-panel">
             <div class="project__device">
-              <div class="mini-phone" aria-hidden="true">
-                <div class="mini-phone__bar"></div>
-                <div class="mini-phone__mock mini-phone__mock--quiz">
-                  <div class="mock-row mock-row--header"></div>
-                  <div class="mock-card"></div>
-                  <div class="mock-option"></div>
-                  <div class="mock-option mock-option--picked"></div>
-                  <div class="mock-option"></div>
-                  <div class="mock-score mono">SCORE</div>
-                </div>
-              </div>
-              <p class="project__mock-note mono">illustrative mock · real screenshots to come</p>
+              <button class="sm-launch" data-sm-open type="button" aria-haspopup="dialog" aria-label="Open the Sign Master interactive prototype">
+                <span class="mini-phone mini-phone--live" aria-hidden="true">
+                  <img src="assets/signmaster/home.png" alt="" width="412" height="713" loading="lazy">
+                  <span class="sm-launch__play">▶</span>
+                </span>
+                <span class="sm-launch__cta mono">Try the prototype</span>
+              </button>
+              <p class="project__mock-note mono">real app UI · tap through the actual screens</p>
             </div>
             <div class="project__body">
               <p class="project__meta mono">Bangkit Capstone · Oct – Dec 2024</p>
@@ -287,6 +283,7 @@
                 <li>Wired machine-learning model output into the learning material UI.</li>
               </ul>
               <p class="project__links mono">
+                <button class="tag tag--link" data-sm-open type="button">▶ Interactive prototype</button>
                 <a class="tag tag--link" href="https://github.com/Bangkit-Capstone-Project-C242-PS363" target="_blank" rel="noopener">GitHub org ↗</a>
               </p>
             </div>
@@ -382,6 +379,28 @@
       </footer>
     </section>
   </main>
+
+  <!-- ============ Sign Master interactive prototype ============ -->
+  <div id="sm-modal" class="sm-modal" hidden>
+    <div class="sm-modal__backdrop" data-sm-close></div>
+    <div class="sm-modal__card" role="dialog" aria-modal="true" aria-label="Sign Master interactive prototype">
+      <div class="sm-modal__head">
+        <p class="sm-modal__title mono">Sign Master <span>· interactive UI prototype</span></p>
+        <button class="sm-modal__close" data-sm-close type="button" aria-label="Close prototype">✕</button>
+      </div>
+      <div class="sm-stage">
+        <div class="sm-phone">
+          <img id="sm-screen" class="sm-screen" alt="Sign Master app screen" width="412" height="713">
+          <div id="sm-hotspots" class="sm-hotspots"></div>
+        </div>
+      </div>
+      <div class="sm-toolbar">
+        <button class="sm-ctl" id="sm-back" type="button">← Back</button>
+        <button class="sm-ctl" id="sm-home" type="button">⌂ Home</button>
+        <span class="sm-toolbar__hint mono">tap the buttons · API is offline, so this is a UI walkthrough</span>
+      </div>
+    </div>
+  </div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>

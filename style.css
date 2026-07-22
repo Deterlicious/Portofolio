@@ -933,6 +933,169 @@ body.debug-bounds *:not(script):not(style) {
   .timeline__item::before { top: 1.6rem; }
 }
 
+/* ---------- Sign Master: launch button + live preview ---------- */
+.sm-launch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.mini-phone--live {
+  position: relative;
+  background: var(--ink);
+  transition: transform 0.25s ease;
+}
+.mini-phone--live img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.sm-launch:hover .mini-phone--live { transform: translateY(-4px); }
+.sm-launch__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 54px; height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 92%, transparent);
+  color: #fff;
+  font-size: 1.1rem;
+  padding-left: 3px;
+  box-shadow: 0 8px 24px -6px rgba(0,0,0,0.5);
+  transition: transform 0.25s ease;
+}
+.sm-launch:hover .sm-launch__play { transform: scale(1.08); }
+.sm-launch__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.15rem;
+}
+
+/* ---------- Sign Master: modal prototype ---------- */
+.sm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.8rem, 3vw, 2rem);
+}
+.sm-modal[hidden] { display: none; }
+.sm-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 18, 0.72);
+  backdrop-filter: blur(6px);
+  animation: sm-fade 0.25s ease;
+}
+.sm-modal__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-height: 92vh;
+  animation: sm-pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes sm-fade { from { opacity: 0; } }
+@keyframes sm-pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+
+.sm-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f2f4fa;
+}
+.sm-modal__title { margin: 0; font-size: 0.8rem; }
+.sm-modal__title span { color: #9aa3bc; }
+.sm-modal__close {
+  background: rgba(255,255,255,0.1);
+  border: 0;
+  color: #f2f4fa;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.15s;
+}
+.sm-modal__close:hover { background: rgba(255,255,255,0.22); }
+
+.sm-stage { display: grid; place-items: center; min-height: 0; }
+.sm-phone {
+  position: relative;
+  height: min(74vh, 640px);
+  aspect-ratio: 412 / 713;
+  border: 3px solid #0c0f18;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,0.7);
+}
+.sm-screen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.sm-hotspots { position: absolute; inset: 0; }
+.sm-hotspot {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sm-hotspot:hover,
+.sm-hotspot:focus-visible {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  outline: none;
+}
+.sm-hotspots.reveal .sm-hotspot { animation: sm-tap 0.9s ease; }
+@keyframes sm-tap {
+  30% { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+  100% { background: transparent; box-shadow: inset 0 0 0 2px transparent; }
+}
+
+.sm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.sm-ctl {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #f2f4fa;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+.sm-ctl:hover { background: rgba(255,255,255,0.2); }
+.sm-ctl:disabled { opacity: 0.4; cursor: default; }
+.sm-toolbar__hint { color: #9aa3bc; font-size: 0.72rem; width: 100%; text-align: center; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
