@@ -143,8 +143,9 @@
           <p>
             The parts I enjoy are the unglamorous ones. A screen that never freezes mid-transaction. A
             form that says exactly what went wrong. Code the next developer can read without cursing my
-            name. On the side I’m finishing a bachelor’s in Information Systems at Universitas Terbuka
-            while working full-time.
+            name. Lately I’ve been carrying those habits onto the web: <strong>MakroKu</strong>, my first
+            shipped web app, is live and built in React. On the side I’m finishing a bachelor’s in
+            Information Systems at Universitas Terbuka while working full-time.
           </p>
         </div>
         <dl class="about__facts">
@@ -174,6 +175,17 @@
             <li class="chip chip--core">Dart</li>
             <li class="chip">Android SDK</li>
             <li class="chip">Android Jetpack</li>
+          </ul>
+        </div>
+        <div class="skillrow">
+          <h3 class="skillrow__name">Web, newer ground</h3>
+          <ul class="chips">
+            <li class="chip">React</li>
+            <li class="chip">Vite</li>
+            <li class="chip">Tailwind CSS</li>
+            <li class="chip">HTML &amp; CSS</li>
+            <li class="chip">JavaScript</li>
+            <li class="chip">Cloudflare Workers</li>
           </ul>
         </div>
         <div class="skillrow">
@@ -285,7 +297,37 @@
             </div>
           </article>
 
-          <!-- Panel 3: GitHub CTA -->
+          <!-- Panel 3 -->
+          <article class="project project-panel">
+            <div class="project__device">
+              <div class="mini-phone mini-phone--embed">
+                <iframe class="mini-phone__frame" src="https://makroku.vivoy51577.workers.dev/"
+                        title="MakroKu running live" loading="lazy" tabindex="-1"
+                        referrerpolicy="no-referrer" sandbox="allow-scripts"></iframe>
+              </div>
+              <p class="project__mock-note mono">the real app, running right here</p>
+            </div>
+            <div class="project__body">
+              <p class="project__meta mono">SF Group internship · Jul 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
+              <h3 class="project__title">MakroKu</h3>
+              <p class="project__problem">
+                A calorie and macro calculator for people who lift. You enter your body data,
+                activity level, and goal, and it returns your daily calories plus a protein,
+                carb, and fat split.
+              </p>
+              <ul class="project__points">
+                <li><strong>My role:</strong> built it end to end, from the calculation logic to the interface.</li>
+                <li><strong>Stack:</strong> React, Vite, Tailwind CSS, deployed on Cloudflare Workers.</li>
+                <li>Everything runs in the browser: no account, no server, and body data never leaves the device.</li>
+                <li>My first shipped web project, built during the SF Group internship as I move into web development.</li>
+              </ul>
+              <p class="project__links mono">
+                <a class="tag tag--link" href="https://makroku.vivoy51577.workers.dev/" target="_blank" rel="noopener">Open the live app ↗</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 4: GitHub CTA -->
           <article class="project-panel project-panel--more">
             <p class="mono project-panel__more-kicker">// and the rest</p>
             <a class="project-panel__more-link" data-magnetic href="https://github.com/Deterlicious" target="_blank" rel="noopener">
@@ -300,6 +342,7 @@
         <span class="projects-dot is-active"></span>
         <span class="projects-dot"></span>
         <span class="projects-dot"></span>
+        <span class="projects-dot"></span>
       </div>
     </section>
 
@@ -311,6 +354,20 @@
       </div>
       <ol class="timeline">
         <li class="timeline__item">
+          <p class="timeline__when mono">Starts Jul 2026</p>
+          <div>
+            <h3 class="timeline__what">Web Development Internship · Infotact Solutions</h3>
+            <p class="timeline__detail">Eight-week mentored, project-based program with Intelleq Academy as training partner and DevsIndia as certification partner. Starting this month.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when mono">Jul 2026 – now</p>
+          <div>
+            <h3 class="timeline__what">Web Developer Intern · SF Group <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
+            <p class="timeline__detail">Building web apps with AI-assisted, fast-iteration workflows. Shipped MakroKu, my first live web project, from design through implementation.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
           <p class="timeline__when mono">Dec 2025 – now</p>
           <div>
             <h3 class="timeline__what">Mobile Developer · Tachyon Tech Labs <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
@@ -318,7 +375,7 @@
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">2025 – now</p>
+          <p class="timeline__when mono">2026 – now</p>
           <div>
             <h3 class="timeline__what">B.S. Information Systems · Universitas Terbuka</h3>
             <p class="timeline__detail">In progress, alongside full-time work.</p>

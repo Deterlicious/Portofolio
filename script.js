@@ -79,6 +79,21 @@
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* ---------- Scale embedded live apps to fit their phone frame ---------- */
+  (function () {
+    var frames = document.querySelectorAll(".mini-phone__frame");
+    if (!frames.length) return;
+    function fit() {
+      frames.forEach(function (f) {
+        var box = f.parentElement.clientWidth;
+        if (box) f.style.transform = "scale(" + box / 412 + ")";
+      });
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+  })();
+
   /* ==================================================================
      Sign Master — interactive UI prototype (works with or without motion)
      Real app screenshots + tappable hotspots that navigate between screens.

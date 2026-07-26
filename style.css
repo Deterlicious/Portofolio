@@ -704,6 +704,23 @@ html.anim .anim-hide { visibility: hidden; }
   font-size: 0.7rem;
 }
 
+/* A live app running inside the phone. The iframe is rendered at the app's own
+   412px width and scaled down by script.js, so it never reflows to a cramped
+   layout. Pointer events stay off so scrolling over it can't get trapped. */
+.mini-phone--embed {
+  background: #fff;
+  aspect-ratio: 412 / 713; /* match the app's own viewport so the scale lands exactly */
+}
+.mini-phone__frame {
+  width: 412px;
+  height: 713px;
+  flex: none; /* keep the app's viewport; flex shrink would squash it */
+  border: 0;
+  transform-origin: top left;
+  transform: scale(0.51); /* replaced by the measured scale at runtime */
+  pointer-events: none;
+}
+
 /* "More on GitHub" panel */
 .project-panel--more {
   display: flex;
