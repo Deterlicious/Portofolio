@@ -3,11 +3,14 @@
   "use strict";
 
   var root = document.documentElement;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // "calm" = the visitor asked for reduced motion. We still fade things in
+  // (opacity only, nothing that moves), so the page reads as alive rather
+  // than dead, but we drop smooth-scroll, parallax, marquee, and pinning.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var libsOK = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
-  var motionOK = !reduceMotion && libsOK;
+  var motionOK = libsOK;
 
-  // If motion is off or a CDN failed, unhide everything immediately.
+  // If a CDN failed, unhide everything immediately.
   if (!motionOK) root.classList.remove("anim");
 
   /* ==================================================================
@@ -255,7 +258,8 @@
   })();
 
   /* ==================================================================
-     Motion layer — everything below is skipped for reduced motion
+     Motion layer. In "calm" mode every tween below fades opacity only:
+     RISE is flattened, and travel-heavy effects are skipped outright.
      ================================================================== */
   if (!motionOK) return;
 
@@ -263,12 +267,36 @@
 
   // Reveals play when entering from below and reverse when you scroll back up
   // past them — so motion runs in both directions, but content that is already
-  // on screen can never be left stranded in a hidden state.
-  var REPLAY = "play none none reverse";
+  // on screen can never be left stranded in a hidden state. In calm mode we
+  // never reverse: replaying is motion nobody asked for, and a one-way fade
+  // guarantees content can't be left sitting at opacity 0.
+  var REPLAY = calm ? "play none none none" : "play none none reverse";
+  // Vertical/horizontal travel for reveals: zero when the visitor asked for calm.
+  var RISE = calm ? 0 : 32;
+
+  /* ---------- Watchdog: never let a stalled clock leave a blank page ----------
+     Reveals start at opacity 0, so if the animation frame loop never runs (some
+     embedded webviews, throttled background tabs, extensions), the page would
+     read as empty. If no frame has ticked shortly after load, snap everything
+     to its finished state and show the content. */
+  (function () {
+    var ticked = false;
+    function mark() { ticked = true; gsap.ticker.remove(mark); }
+    gsap.ticker.add(mark);
+
+    setTimeout(function () {
+      if (ticked) return;
+      root.classList.remove("anim");
+      gsap.globalTimeline.getChildren(true, true, true).forEach(function (t) {
+        try { t.progress(1); } catch (e) { /* ignore a tween that can't finish */ }
+      });
+      gsap.set(".anim-hide", { clearProps: "opacity,visibility" });
+    }, 1800);
+  })();
 
   /* ---------- Lenis smooth scroll, synced with ScrollTrigger ---------- */
   var lenis = null;
-  if (typeof Lenis !== "undefined") {
+  if (!calm && typeof Lenis !== "undefined") {
     lenis = new Lenis({ lerp: 0.1 });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
@@ -323,49 +351,62 @@
   }
 
   /* ---------- Hero: choreographed load (once) ---------- */
-  var heroRows = document.querySelectorAll(".hero__row");
-  if (typeof SplitType !== "undefined") {
-    heroRows.forEach(function (row) { new SplitType(row, { types: "words,chars" }); });
-  }
-
-  var intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-  intro
-    .set(".anim-hide", { visibility: "visible" })
-    .from(".topbar", { yPercent: -100, autoAlpha: 0, duration: 0.6 })
-    .from(".eyebrow", { y: 18, autoAlpha: 0, duration: 0.5 }, "-=0.2");
-
-  if (typeof SplitType !== "undefined" && document.querySelector(".hero__row .char")) {
-    intro.from(".hero__row .char", {
-      yPercent: 120,
-      duration: 0.7,
-      stagger: { each: 0.014 }
-    }, "-=0.25");
+  if (calm) {
+    // Same sequence, opacity only: nothing slides, nothing splits into letters.
+    gsap.timeline({ defaults: { ease: "power1.out" } })
+      .set(".anim-hide", { visibility: "visible" })
+      .from(".topbar", { autoAlpha: 0, duration: 0.4 })
+      .from([".eyebrow", ".hero__title"], { autoAlpha: 0, duration: 0.5, stagger: 0.08 }, "-=0.2")
+      .from([".hero__lede", ".hero__cta .btn"], { autoAlpha: 0, duration: 0.5, stagger: 0.06 }, "-=0.25")
+      .from(".hero__device", { autoAlpha: 0, duration: 0.6 }, "-=0.3")
+      .from([".hero__device-hint", ".hero__scroll"], { autoAlpha: 0, duration: 0.4 }, "-=0.2");
   } else {
-    intro.from(".hero__title", { y: 40, autoAlpha: 0, duration: 0.7 }, "-=0.25");
-  }
+    var heroRows = document.querySelectorAll(".hero__row");
+    if (typeof SplitType !== "undefined") {
+      heroRows.forEach(function (row) { new SplitType(row, { types: "words,chars" }); });
+    }
 
-  intro
-    .from(".hero__lede", { y: 24, autoAlpha: 0, duration: 0.6 }, "-=0.35")
-    .from(".hero__cta .btn", { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.08 }, "-=0.35")
-    .from(".hero__device", { y: 60, autoAlpha: 0, rotate: 3, duration: 0.9, ease: "power2.out" }, "-=0.55")
-    .from([".hero__device-hint", ".hero__scroll"], { autoAlpha: 0, duration: 0.4 }, "-=0.2");
+    var intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+    intro
+      .set(".anim-hide", { visibility: "visible" })
+      .from(".topbar", { yPercent: -100, autoAlpha: 0, duration: 0.6 })
+      .from(".eyebrow", { y: 18, autoAlpha: 0, duration: 0.5 }, "-=0.2");
+
+    if (typeof SplitType !== "undefined" && document.querySelector(".hero__row .char")) {
+      intro.from(".hero__row .char", {
+        yPercent: 120,
+        duration: 0.7,
+        stagger: { each: 0.014 }
+      }, "-=0.25");
+    } else {
+      intro.from(".hero__title", { y: 40, autoAlpha: 0, duration: 0.7 }, "-=0.25");
+    }
+
+    intro
+      .from(".hero__lede", { y: 24, autoAlpha: 0, duration: 0.6 }, "-=0.35")
+      .from(".hero__cta .btn", { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.08 }, "-=0.35")
+      .from(".hero__device", { y: 60, autoAlpha: 0, rotate: 3, duration: 0.9, ease: "power2.out" }, "-=0.55")
+      .from([".hero__device-hint", ".hero__scroll"], { autoAlpha: 0, duration: 0.4 }, "-=0.2");
+  }
 
   /* ---------- Marquee: infinite loop that reacts to scroll velocity ---------- */
-  var marqueeTween = gsap.to(".marquee__inner", {
-    xPercent: -100,
-    repeat: -1,
-    duration: 24,
-    ease: "none"
-  });
-  ScrollTrigger.create({
-    trigger: document.body,
-    start: 0,
-    end: "max",
-    onUpdate: function (self) {
-      var boost = Math.min(Math.abs(self.getVelocity()) / 800, 4);
-      gsap.to(marqueeTween, { timeScale: 1 + boost, duration: 0.4, overwrite: true });
-    }
-  });
+  if (!calm) {
+    var marqueeTween = gsap.to(".marquee__inner", {
+      xPercent: -100,
+      repeat: -1,
+      duration: 24,
+      ease: "none"
+    });
+    ScrollTrigger.create({
+      trigger: document.body,
+      start: 0,
+      end: "max",
+      onUpdate: function (self) {
+        var boost = Math.min(Math.abs(self.getVelocity()) / 800, 4);
+        gsap.to(marqueeTween, { timeScale: 1 + boost, duration: 0.4, overwrite: true });
+      }
+    });
+  }
 
   /* ---------- Section titles: char reveal, both directions ---------- */
   gsap.utils.toArray(".section__head").forEach(function (head) {
@@ -376,20 +417,20 @@
       defaults: { ease: "power3.out" }
     });
 
-    if (typeof SplitType !== "undefined") {
+    if (!calm && typeof SplitType !== "undefined") {
       var split = new SplitType(title, { types: "words,chars" });
       title.style.overflow = "clip";
       tl.from(split.chars, { yPercent: 120, duration: 0.55, stagger: 0.02 });
     } else {
-      tl.from(title, { y: 30, autoAlpha: 0, duration: 0.55 });
+      tl.from(title, { y: RISE, autoAlpha: 0, duration: 0.55 });
     }
-    if (kicker) tl.from(kicker, { autoAlpha: 0, x: -12, duration: 0.4 }, "-=0.25");
+    if (kicker) tl.from(kicker, { autoAlpha: 0, x: calm ? 0 : -12, duration: 0.4 }, "-=0.25");
   });
 
   /* ---------- Scroll reveals: staggered groups, both directions ---------- */
   function revealUp(targets, trigger, stagger) {
     gsap.from(targets, {
-      y: 32,
+      y: RISE,
       autoAlpha: 0,
       duration: 0.7,
       ease: "power3.out",
@@ -406,12 +447,12 @@
       scrollTrigger: { trigger: row, start: "top 87%", toggleActions: REPLAY },
       defaults: { ease: "power3.out" }
     });
-    tl.from(row, { y: 36, autoAlpha: 0, duration: 0.6 })
-      .from(row.querySelectorAll(".chip"), { y: 14, autoAlpha: 0, duration: 0.4, stagger: 0.03 }, "-=0.3");
+    tl.from(row, { y: RISE, autoAlpha: 0, duration: 0.6 })
+      .from(row.querySelectorAll(".chip"), { y: calm ? 0 : 14, autoAlpha: 0, duration: 0.4, stagger: 0.03 }, "-=0.3");
   });
   gsap.utils.toArray(".timeline__item").forEach(function (item) {
     gsap.from(item, {
-      x: -28,
+      x: calm ? 0 : -28,
       autoAlpha: 0,
       duration: 0.6,
       ease: "power3.out",
@@ -426,10 +467,12 @@
       scrollTrigger: { trigger: ".contact-final", start: "top 80%", toggleActions: REPLAY },
       defaults: { ease: "power3.out" }
     });
-    tl.from(".contact-final__kicker", { autoAlpha: 0, y: 14, duration: 0.4 })
-      .from(".contact__row", { yPercent: 115, duration: 0.7, stagger: 0.12 }, "-=0.15")
-      .from(".contact__mega", { y: 26, autoAlpha: 0, duration: 0.55 }, "-=0.3")
-      .from(".contact__links .btn", { y: 18, autoAlpha: 0, duration: 0.45, stagger: 0.08 }, "-=0.3");
+    tl.from(".contact-final__kicker", { autoAlpha: 0, y: calm ? 0 : 14, duration: 0.4 })
+      .from(".contact__row", calm
+        ? { autoAlpha: 0, duration: 0.5, stagger: 0.1 }
+        : { yPercent: 115, duration: 0.7, stagger: 0.12 }, "-=0.15")
+      .from(".contact__mega", { y: calm ? 0 : 26, autoAlpha: 0, duration: 0.55 }, "-=0.3")
+      .from(".contact__links .btn", { y: calm ? 0 : 18, autoAlpha: 0, duration: 0.45, stagger: 0.08 }, "-=0.3");
   })();
 
   /* ---------- Projects: pinned horizontal swipe on wide screens ---------- */
@@ -440,7 +483,10 @@
 
   var mm = gsap.matchMedia();
 
+  // Scroll-hijacking (pin + horizontal travel) is exactly what reduced motion
+  // asks us to avoid, so calm mode always gets the plain vertical stack.
   mm.add("(min-width: 900px)", function () {
+    if (calm) return;
     projectsSection.classList.add("is-horizontal");
 
     var getDist = function () {
@@ -487,11 +533,11 @@
     };
   });
 
-  mm.add("(max-width: 899px)", function () {
+  mm.add(calm ? "all" : "(max-width: 899px)", function () {
     // Vertical stack: simple rise reveals + phone parallax per card.
     gsap.utils.toArray(".project-panel").forEach(function (panel) {
       gsap.from(panel, {
-        y: 48,
+        y: calm ? 0 : 48,
         autoAlpha: 0,
         duration: 0.8,
         ease: "power3.out",
@@ -499,7 +545,7 @@
       });
 
       var phone = panel.querySelector(".mini-phone");
-      if (phone) {
+      if (phone && !calm) {
         gsap.fromTo(phone, { y: 30 }, {
           y: -30,
           ease: "none",
@@ -515,7 +561,7 @@
   });
 
   /* ---------- Magnetic buttons (pointer devices only) ---------- */
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  if (!calm && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll("[data-magnetic]").forEach(function (el) {
       var strength = 0.35;
       el.addEventListener("mousemove", function (e) {
