@@ -718,7 +718,14 @@ html.anim .anim-hide { visibility: hidden; }
   border: 0;
   transform-origin: top left;
   transform: scale(0.51); /* replaced by the measured scale at runtime */
+  /* Touch devices keep hands off: a scrollable frame under a finger would
+     hijack the page scroll. They get the "Open the live app" link instead. */
   pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* With a mouse, hovering the frame scrolls and drives the app itself. */
+  .mini-phone__frame { pointer-events: auto; }
+  .mini-phone--embed { cursor: default; }
 }
 
 /* "More on GitHub" panel */
