@@ -728,12 +728,6 @@ html.anim .anim-hide { visibility: hidden; }
   .mini-phone--embed { cursor: default; }
 }
 
-/* A panel with no device shot yet: the copy takes the full width instead of
-   sitting next to an empty frame. */
-.project--no-device { grid-template-columns: 1fr !important; }
-.project--no-device .project__problem,
-.project--no-device .project__points { max-width: 68ch; }
-
 /* "More on GitHub" panel */
 .project-panel--more {
   display: flex;
