@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aziz Nur Ashidiq — Mobile &amp; Web Developer</title>
-  <meta name="description" content="Aziz Nur Ashidiq (Ajis), mobile and web developer. I build Flutter business apps and web systems for asset monitoring, duty scheduling, and attendance.">
+  <title data-i18n="pageTitle">Aziz Nur Ashidiq — Mobile &amp; Web Developer</title>
+  <meta data-i18n="pageDescription" data-i18n-attr="content" name="description" content="Aziz Nur Ashidiq (Ajis), mobile and web developer. I build Flutter business apps and web systems for asset monitoring, duty scheduling, and attendance.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   <noscript><style>.anim .anim-hide { visibility: visible !important; }</style></noscript>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a data-i18n="skipLink" class="skip-link" href="#main">Skip to content</a>
 
   <div id="bg-layer" aria-hidden="true"></div>
 
@@ -27,15 +27,18 @@
       <span class="topbar__dot" aria-hidden="true"></span>
       ajis<span class="topbar__brand-dim">.mobile</span>
     </a>
-    <nav class="topbar__nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+    <nav data-i18n="navigationLabel" data-i18n-attr="aria-label" class="topbar__nav" aria-label="Sections">
+      <a data-i18n="about" href="#about">About</a>
+      <a data-i18n="skills" href="#skills">Skills</a>
+      <a data-i18n="projects" href="#projects">Projects</a>
+      <a data-i18n="experience" href="#experience">Experience</a>
+      <a data-i18n="contact" href="#contact">Contact</a>
     </nav>
     <div class="topbar__actions">
-      <button id="theme-toggle" class="toggle" type="button" aria-label="Switch color theme">
+      <button id="language-toggle" class="toggle mono" type="button" aria-label="Bahasa Indonesia" aria-pressed="false" hidden>
+        <span aria-hidden="true"><span class="language-en">EN</span> / <span class="language-id">ID</span></span>
+      </button>
+      <button data-i18n="themeLabel" data-i18n-attr="aria-label" id="theme-toggle" class="toggle" type="button" aria-label="Switch color theme">
         <span class="toggle__icon" aria-hidden="true"></span>
       </button>
     </div>
@@ -49,98 +52,98 @@
         <div class="hero__intro">
           <p class="eyebrow mono anim-hide">Aziz Nur Ashidiq · “Ajis” · Pontianak, Indonesia <span class="eyebrow__utc">UTC+7</span></p>
           <h1 class="hero__title anim-hide">
-            <span class="hero__row">I build the screens</span>
-            <span class="hero__row hero__row--accent">businesses run on.</span>
+            <span data-i18n="heroLineOne" class="hero__row">I build the screens</span>
+            <span data-i18n="heroLineTwo" class="hero__row hero__row--accent">businesses run on.</span>
           </h1>
-          <p class="hero__lede anim-hide">
+          <p data-i18n="heroDescription" data-i18n-html class="hero__lede anim-hide">
             Built on <strong>Kotlin</strong> and <strong>Flutter</strong>, now shipping on the web too.
             By day I own the Flutter client of a multi-tenant POS and ERP platform for food and
             beverage businesses. My web work includes asset monitoring, duty scheduling, and attendance systems.
           </p>
           <div class="hero__cta anim-hide">
-            <a class="btn btn--primary" data-magnetic href="#projects">See the work</a>
+            <a data-i18n="seeProjects" class="btn btn--primary" data-magnetic href="#projects">See the work</a>
             <a class="btn btn--ghost mono" data-magnetic href="mailto:vivoy51577@gmail.com">vivoy51577@gmail.com</a>
           </div>
         </div>
 
         <!-- Signature: a small working app, because the medium is the message -->
-        <div class="hero__device anim-hide" aria-label="Interactive demo: a small app about me. Use the tabs to switch screens.">
+        <div data-i18n="phoneLabel" data-i18n-attr="aria-label" class="hero__device anim-hide" aria-label="Interactive demo: a small app about me. Use the tabs to switch screens.">
           <div class="phone">
             <div class="phone__statusbar mono">
               <span id="phone-clock">--:--</span>
               <span class="phone__statusbar-right"><span class="phone__net" aria-hidden="true"></span> WIB</span>
             </div>
             <div class="phone__screen">
-              <div class="phone__page is-active" id="phone-page-now" role="tabpanel" aria-label="Now">
-                <p class="phone__label mono">// now building</p>
+              <div data-i18n="phoneNow" data-i18n-attr="aria-label" class="phone__page is-active" id="phone-page-now" role="tabpanel" aria-label="Now">
+                <p data-i18n="phoneBuilding" class="phone__label mono">// now building</p>
                 <p class="phone__big">SaaS POS</p>
-                <p class="phone__small">Flutter front end at Tachyon Tech Labs: cashier, transactions, inventory, roles &amp; booking.</p>
-                <p class="phone__status"><span class="pulse" aria-hidden="true"></span> in production, ongoing</p>
+                <p data-i18n="phoneProject" class="phone__small">Flutter front end at Tachyon Tech Labs: cashier, transactions, inventory, roles &amp; booking.</p>
+                <p data-i18n="phoneStatus" data-i18n-html class="phone__status"><span class="pulse" aria-hidden="true"></span> in production, ongoing</p>
               </div>
-              <div class="phone__page" id="phone-page-stack" role="tabpanel" aria-label="Stack" hidden>
-                <p class="phone__label mono">// daily drivers</p>
+              <div data-i18n="phoneStack" data-i18n-attr="aria-label" class="phone__page" id="phone-page-stack" role="tabpanel" aria-label="Stack" hidden>
+                <p data-i18n="phoneTools" class="phone__label mono">// daily drivers</p>
                 <ul class="phone__list">
-                  <li><span class="mono">Kotlin</span> Android native</li>
-                  <li><span class="mono">Flutter</span> cross-platform</li>
-                  <li><span class="mono">REST</span> API integration</li>
-                  <li><span class="mono">Git</span> + Agile teams</li>
+                  <li data-i18n="phoneKotlin" data-i18n-html><span class="mono">Kotlin</span> Android native</li>
+                  <li data-i18n="phoneFlutter" data-i18n-html><span class="mono">Flutter</span> cross-platform</li>
+                  <li data-i18n="phoneApi" data-i18n-html><span class="mono">REST</span> API integration</li>
+                  <li data-i18n="phoneGit" data-i18n-html><span class="mono">Git</span> + Agile teams</li>
                 </ul>
               </div>
-              <div class="phone__page" id="phone-page-reach" role="tabpanel" aria-label="Reach me" hidden>
-                <p class="phone__label mono">// reach me</p>
+              <div data-i18n="contact" data-i18n-attr="aria-label" class="phone__page" id="phone-page-reach" role="tabpanel" aria-label="Reach me" hidden>
+                <p data-i18n="phoneReach" class="phone__label mono">// reach me</p>
                 <ul class="phone__list phone__list--links">
-                  <li><a href="mailto:vivoy51577@gmail.com">Email</a></li>
+                  <li><a data-i18n="email" href="mailto:vivoy51577@gmail.com">Email</a></li>
                   <li><a href="https://github.com/Deterlicious" target="_blank" rel="noopener">GitHub</a></li>
                   <li><a href="https://www.linkedin.com/in/aziz-nur-ashidiq-466b39218/" target="_blank" rel="noopener">LinkedIn</a></li>
                 </ul>
               </div>
             </div>
-            <div class="phone__tabbar" role="tablist" aria-label="Demo app screens">
-              <button class="phone__tab is-active" role="tab" aria-selected="true" data-page="now">Now</button>
-              <button class="phone__tab" role="tab" aria-selected="false" data-page="stack">Stack</button>
-              <button class="phone__tab" role="tab" aria-selected="false" data-page="reach">Reach me</button>
+            <div data-i18n="phoneTabsLabel" data-i18n-attr="aria-label" class="phone__tabbar" role="tablist" aria-label="Demo app screens">
+              <button data-i18n="phoneNow" class="phone__tab is-active" role="tab" aria-selected="true" data-page="now">Now</button>
+              <button data-i18n="phoneStack" class="phone__tab" role="tab" aria-selected="false" data-page="stack">Stack</button>
+              <button data-i18n="contact" class="phone__tab" role="tab" aria-selected="false" data-page="reach">Reach me</button>
             </div>
           </div>
-          <p class="hero__device-hint mono">↑ tap around, it works</p>
+          <p data-i18n="phoneHint" class="hero__device-hint mono">↑ tap around, it works</p>
         </div>
       </div>
-      <p class="hero__scroll mono anim-hide" aria-hidden="true">scroll <span class="hero__scroll-arrow">↓</span></p>
+      <p data-i18n="scrollHint" data-i18n-html class="hero__scroll mono anim-hide" aria-hidden="true">scroll <span class="hero__scroll-arrow">↓</span></p>
     </section>
 
     <!-- ============ MARQUEE — full-bleed, velocity-reactive ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span class="marquee__inner">Kotlin · Flutter · Dart · REST API · POS · Booking · Warehouse · Responsive UI · Reusable components · Clean architecture&nbsp;·&nbsp;</span>
-        <span class="marquee__inner">Kotlin · Flutter · Dart · REST API · POS · Booking · Warehouse · Responsive UI · Reusable components · Clean architecture&nbsp;·&nbsp;</span>
+        <span data-i18n="marquee" class="marquee__inner">Kotlin · Flutter · Dart · REST API · POS · Booking · Warehouse · Responsive UI · Reusable components · Clean architecture&nbsp;·&nbsp;</span>
+        <span data-i18n="marquee" class="marquee__inner">Kotlin · Flutter · Dart · REST API · POS · Booking · Warehouse · Responsive UI · Reusable components · Clean architecture&nbsp;·&nbsp;</span>
       </div>
     </div>
 
     <!-- ============ ABOUT — contained, for reading ============ -->
     <section class="section" id="about" data-bg-light="#E4EAF6" data-bg-dark="#161C2E">
       <div class="section__head">
-        <h2 class="section__title">About</h2>
-        <p class="section__kicker mono">who’s shipping this</p>
+        <h2 data-i18n="about" class="section__title">About</h2>
+        <p data-i18n="aboutSubtitle" class="section__kicker mono">who’s shipping this</p>
       </div>
       <div class="about">
         <div class="about__portrait">
-          <img class="about__photo" src="assets/ajis.jpg" width="800" height="1000"
+          <img data-i18n="portraitAlt" data-i18n-attr="alt" class="about__photo" src="assets/ajis.jpg" width="800" height="1000"
                alt="Aziz Nur Ashidiq standing on a beach in a black denim jacket, looking at the camera.">
-          <p class="about__portrait-note mono">// offline mode</p>
+          <p data-i18n="portraitNote" class="about__portrait-note mono">// offline mode</p>
         </div>
         <div class="about__body">
-          <p>
+          <p data-i18n="aboutBusiness" data-i18n-html>
             I build apps people use to run a business, not to pass the time. Right now that’s a
             multi-tenant POS and ERP platform in <strong>Flutter</strong>: the kind of software where a
             frozen screen means a real queue at a real cash register.
           </p>
-          <p>
+          <p data-i18n="aboutBangkit" data-i18n-html>
             I learned Android the structured way, through <strong>Bangkit Academy</strong>: Kotlin,
             Jetpack, clean architecture. That grounding still shapes how I work. I pull
             <strong>reusable components</strong> out early so features stay consistent, I make a layout
             hold from a 5-inch phone to a tablet, and I treat <strong>API integration</strong> as part
             of the design, loading states, validation, and the failure paths nobody likes to draw.
           </p>
-          <p>
+          <p data-i18n="aboutQuality" data-i18n-html>
             The parts I enjoy are the unglamorous ones. A screen that never freezes mid-transaction. A
             form that says exactly what went wrong. Code the next developer can read without cursing my
             name. Those habits came with me to the web. <strong>MakroKu</strong> keeps every nutrition
@@ -148,7 +151,7 @@
             its receipt OCR on your own device, because a bill splitter that loses money or leaks photos
             is worse than no bill splitter.
           </p>
-          <p>
+          <p data-i18n="aboutInstitutional" data-i18n-html>
             On <strong>SIGMA</strong>, I built the frontend for a state asset monitoring system and trained
             staff to use it. On <strong>SILAPONTI-KAMTIB</strong>, I took over a live duty scheduling and
             attendance system and worked across the Laravel API, React apps, and production releases.
@@ -156,10 +159,10 @@
           </p>
         </div>
         <dl class="about__facts">
-          <div><dt class="mono">Based in</dt><dd>Pontianak, ID</dd></div>
-          <div><dt class="mono">Role</dt><dd>Flutter Developer @ Tachyon Tech Labs</dd></div>
-          <div><dt class="mono">Since</dt><dd>Dec 2025</dd></div>
-          <div><dt class="mono">Focus</dt><dd>Flutter · React · Next.js · SaaS</dd></div>
+          <div><dt data-i18n="basedIn" class="mono">Based in</dt><dd>Pontianak, ID</dd></div>
+          <div><dt data-i18n="role" class="mono">Role</dt><dd data-i18n="flutterRole">Flutter Developer @ Tachyon Tech Labs</dd></div>
+          <div><dt data-i18n="since" class="mono">Since</dt><dd data-i18n="dec2025">Dec 2025</dd></div>
+          <div><dt data-i18n="focus" class="mono">Focus</dt><dd>Flutter · React · Next.js · SaaS</dd></div>
         </dl>
       </div>
     </section>
@@ -168,14 +171,14 @@
     <section class="section section--bleed" id="skills" data-bg-light="#EEF1F7" data-bg-dark="#12151F">
       <div class="shell">
         <div class="section__head">
-          <h2 class="section__title">Skills</h2>
-          <p class="section__kicker mono">honest inventory, no padding</p>
+          <h2 data-i18n="skills" class="section__title">Skills</h2>
+          <p data-i18n="skillsSubtitle" class="section__kicker mono">honest inventory, no padding</p>
         </div>
       </div>
 
       <div class="skillrows">
         <div class="skillrow">
-          <h3 class="skillrow__name">Languages &amp; frameworks</h3>
+          <h3 data-i18n="skillLanguages" class="skillrow__name">Languages &amp; frameworks</h3>
           <ul class="chips">
             <li class="chip chip--core">Kotlin</li>
             <li class="chip chip--core">Flutter</li>
@@ -185,7 +188,7 @@
           </ul>
         </div>
         <div class="skillrow">
-          <h3 class="skillrow__name">Web</h3>
+          <h3 data-i18n="skillWeb" class="skillrow__name">Web</h3>
           <ul class="chips">
             <li class="chip chip--core">React</li>
             <li class="chip chip--core">Next.js</li>
@@ -193,50 +196,50 @@
             <li class="chip">PHP &amp; Laravel</li>
             <li class="chip">Vite</li>
             <li class="chip">Tailwind CSS</li>
-            <li class="chip">JavaScript</li>
+            <li data-i18n="skillHtml" class="chip">JavaScript</li>
             <li class="chip">HTML &amp; CSS</li>
             <li class="chip">PWA</li>
           </ul>
         </div>
         <div class="skillrow">
-          <h3 class="skillrow__name">Architecture &amp; integration</h3>
+          <h3 data-i18n="skillArchitecture" class="skillrow__name">Architecture &amp; integration</h3>
           <ul class="chips">
-            <li class="chip">Layered architecture</li>
-            <li class="chip">Reusable component library</li>
-            <li class="chip">Responsive, mobile-first UI</li>
-            <li class="chip">REST API integration</li>
+            <li data-i18n="layeredArchitecture" class="chip">Layered architecture</li>
+            <li data-i18n="reusableComponents" class="chip">Reusable component library</li>
+            <li data-i18n="responsiveUi" class="chip">Responsive, mobile-first UI</li>
+            <li data-i18n="apiIntegration" class="chip">REST API integration</li>
             <li class="chip">PostgreSQL</li>
-            <li class="chip">Auth &amp; token refresh</li>
-            <li class="chip">Multi-tenant scoping</li>
-            <li class="chip">Role-based access</li>
-            <li class="chip">Client-side validation</li>
-            <li class="chip">WCAG accessibility</li>
-            <li class="chip">On-device OCR</li>
-            <li class="chip">ML output integration</li>
+            <li data-i18n="auth" class="chip">Auth &amp; token refresh</li>
+            <li data-i18n="tenantScope" class="chip">Multi-tenant scoping</li>
+            <li data-i18n="accessControl" class="chip">Role-based access</li>
+            <li data-i18n="clientValidation" class="chip">Client-side validation</li>
+            <li data-i18n="wcag" class="chip">WCAG accessibility</li>
+            <li data-i18n="deviceOcr" class="chip">On-device OCR</li>
+            <li data-i18n="mlIntegration" class="chip">ML output integration</li>
           </ul>
         </div>
         <div class="skillrow">
-          <h3 class="skillrow__name">Testing &amp; deployment</h3>
+          <h3 data-i18n="skillTesting" class="skillrow__name">Testing &amp; deployment</h3>
           <ul class="chips">
             <li class="chip">Vitest</li>
             <li class="chip">Playwright</li>
-            <li class="chip">Unit testing</li>
-            <li class="chip">End-to-end testing</li>
+            <li data-i18n="unitTesting" class="chip">Unit testing</li>
+            <li data-i18n="e2eTesting" class="chip">End-to-end testing</li>
             <li class="chip">Docker Compose</li>
             <li class="chip">Cloudflare Workers</li>
-            <li class="chip">Git &amp; GitHub</li>
+            <li data-i18n="gitGithub" class="chip">Git &amp; GitHub</li>
           </ul>
         </div>
         <div class="skillrow">
-          <h3 class="skillrow__name">Tools &amp; workflow</h3>
+          <h3 data-i18n="skillTools" class="skillrow__name">Tools &amp; workflow</h3>
           <ul class="chips">
             <li class="chip">Android Studio</li>
             <li class="chip">VS Code</li>
             <li class="chip">Agile</li>
-            <li class="chip">Debugging</li>
-            <li class="chip">Performance optimisation</li>
-            <li class="chip">Leading a small team</li>
-            <li class="chip">Remote, cross-border work</li>
+            <li data-i18n="debugging" class="chip">Debugging</li>
+            <li data-i18n="performance" class="chip">Performance optimisation</li>
+            <li data-i18n="teamLead" class="chip">Leading a small team</li>
+            <li data-i18n="remoteWork" class="chip">Remote, cross-border work</li>
           </ul>
         </div>
       </div>
@@ -246,8 +249,7 @@
     <section class="section section--bleed" id="projects" data-bg-light="#DCE4F4" data-bg-dark="#1B2340">
       <div class="shell">
         <div class="section__head">
-          <h2 class="section__title">Projects</h2>
-          <p class="section__kicker mono">swipe through, like app pages</p>
+          <h2 data-i18n="projects" class="section__title">Projects</h2>
         </div>
       </div>
 
@@ -267,30 +269,30 @@
                   </div>
                   <div class="mock-row"></div>
                   <div class="mock-row mock-row--short"></div>
-                  <div class="mock-total mono">TOTAL</div>
+                  <div data-i18n="posTotal" class="mock-total mono">TOTAL</div>
                 </div>
               </div>
-              <p class="project__mock-note mono">illustrative mock · real screenshots to come</p>
+              <p data-i18n="posPreview" class="project__mock-note mono">illustrative mock · real screenshots to come</p>
             </div>
             <div class="project__body">
-              <p class="project__meta mono">Tachyon Tech Labs · Dec 2025 – present · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>in progress</span></p>
-              <h3 class="project__title">POS &amp; ERP for food and beverage</h3>
-              <p class="project__problem">
+              <p data-i18n="posMeta" data-i18n-html class="project__meta mono">Tachyon Tech Labs · Dec 2025 – present · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>in progress</span></p>
+              <h3 data-i18n="posTitle" class="project__title">POS &amp; ERP for food and beverage</h3>
+              <p data-i18n="posDescription" class="project__problem">
                 A multi-tenant SaaS platform for food and beverage businesses: point of sale, bookings,
                 inventory, and warehouse. One backend, many tenants, and a UI that has to hold up on a
                 phone and a tablet during a rush.
               </p>
               <ul class="project__points">
-                <li><strong>My role:</strong> I own the Flutter client. One codebase serves phones and tablets, with every tenant isolated end to end.</li>
-                <li>Shipped the cashier module (catalog, cart, tax, several payment methods, optimistic stock deduction), inventory and warehouse (requests, approvals, delivery notes, transfers, receipt reconciliation), user and role management, and booking.</li>
-                <li>Built permission-driven dual workspaces, so warehouse staff and outlet staff each see only the features and locations they are cleared for.</li>
-                <li>Centralised the networking layer around auth, automatic token refresh, tenant scoping, and error normalisation, which kept integration predictable while the backend contract kept moving.</li>
-                <li>Cut perceived load times by roughly <strong>30%</strong> on low-end Android phones through lazy rendering, cached network images, repaint isolation, and granular rebuild control.</li>
-                <li>Reduced crashes and feature downtime by about <strong>20%</strong> by hardening async lifecycle handling and realigning data models with backend changes.</li>
-                <li><strong>Stack:</strong> Flutter, Dart, layered architecture, shared component library, REST API.</li>
+                <li data-i18n="posRole" data-i18n-html><strong>My role:</strong> I own the Flutter client. One codebase serves phones and tablets, with every tenant isolated end to end.</li>
+                <li data-i18n="posModules">Shipped the cashier module (catalog, cart, tax, several payment methods, optimistic stock deduction), inventory and warehouse (requests, approvals, delivery notes, transfers, receipt reconciliation), user and role management, and booking.</li>
+                <li data-i18n="posPermissions">Built permission-driven dual workspaces, so warehouse staff and outlet staff each see only the features and locations they are cleared for.</li>
+                <li data-i18n="posNetworking">Centralised the networking layer around auth, automatic token refresh, tenant scoping, and error normalisation, which kept integration predictable while the backend contract kept moving.</li>
+                <li data-i18n="posPerformance" data-i18n-html>Cut perceived load times by roughly <strong>30%</strong> on low-end Android phones through lazy rendering, cached network images, repaint isolation, and granular rebuild control.</li>
+                <li data-i18n="posReliability" data-i18n-html>Reduced crashes and feature downtime by about <strong>20%</strong> by hardening async lifecycle handling and realigning data models with backend changes.</li>
+                <li data-i18n="posStack" data-i18n-html><strong>Stack:</strong> Flutter, Dart, layered architecture, shared component library, REST API.</li>
               </ul>
               <p class="project__links mono">
-                <span class="tag">private repo · client work in active development</span>
+                <span data-i18n="posRepo" class="tag">private repo · client work in active development</span>
               </p>
             </div>
           </article>
@@ -300,23 +302,23 @@
             <div class="project__body">
               <p class="project__meta mono">Lapas Narkotika Kelas IIA Kasongan</p>
               <h3 class="project__title">SIGMA</h3>
-              <p class="project__problem">
+              <p data-i18n="sigmaDescription" class="project__problem">
                 A state asset monitoring app that connects inspections in the field with inventory management and reporting.
               </p>
               <ul class="project__points">
-                <li><strong>My role:</strong> frontend developer. I integrated the API, managed user sessions, and built navigation for four user roles.</li>
-                <li>Built mobile inspections with conditional validation, batch confirmations, and draft recovery scoped to the user account and asset.</li>
-                <li>Added searchable inventory with saved filters, dashboard summaries, Web Push reminders, and PDF previews for QR labels.</li>
-                <li>Verified workflows with Vitest and Playwright, supported production releases, trained staff, and wrote an illustrated user manual.</li>
-                <li><strong>Stack:</strong> Next.js, React, TypeScript, TanStack Query, Tailwind CSS.</li>
+                <li data-i18n="sigmaRole" data-i18n-html><strong>My role:</strong> frontend developer. I integrated the API, sessions, and navigation for four user roles.</li>
+                <li data-i18n="sigmaInspection">Built mobile inspections with validation, batch confirmations, and draft recovery per account and asset.</li>
+                <li data-i18n="sigmaInventory">Added inventory search, saved filters, dashboards, Web Push reminders, and QR label previews.</li>
+                <li data-i18n="sigmaRelease">Tested workflows, supported releases, trained staff, and wrote an illustrated guide.</li>
+                <li data-i18n="sigmaStack" data-i18n-html><strong>Stack:</strong> Next.js, React, TypeScript, TanStack Query, Tailwind CSS.</li>
               </ul>
             </div>
             <figure class="project-flow">
-              <figcaption class="mono">Asset inspection workflow</figcaption>
+              <figcaption data-i18n="sigmaFlow" class="mono">Asset inspection workflow</figcaption>
               <ol>
-                <li><strong>Unit staff</strong><span>Scan a QR label and record findings</span></li>
-                <li><strong>Asset managers</strong><span>Review and follow up on issues</span></li>
-                <li><strong>Leadership</strong><span>Monitor asset condition and inspection progress</span></li>
+                <li><strong data-i18n="sigmaUnit">Unit staff</strong><span data-i18n="sigmaScan">Scan a QR label and record findings</span></li>
+                <li><strong data-i18n="sigmaManagers">Asset managers</strong><span data-i18n="sigmaReview">Review and follow up on issues</span></li>
+                <li><strong data-i18n="sigmaLeaders">Leadership</strong><span data-i18n="sigmaMonitor">Monitor asset condition and inspection progress</span></li>
               </ol>
             </figure>
           </article>
@@ -324,25 +326,25 @@
           <!-- SILAPONTI-KAMTIB -->
           <article class="project project-panel project--workflow">
             <div class="project__body">
-              <p class="project__meta mono">Internal system · Aug – Oct 2026</p>
+              <p data-i18n="silapontiMeta" class="project__meta mono">Internal system · Aug – Oct 2026</p>
               <h3 class="project__title">SILAPONTI-KAMTIB</h3>
-              <p class="project__problem">
+              <p data-i18n="silapontiDescription" class="project__problem">
                 A duty scheduling and attendance system used by about 110 officers at an Indonesian correctional facility.
               </p>
               <ul class="project__points">
-                <li><strong>My role:</strong> full-stack developer. I took over the live system and became the primary contributor to the backend and admin web app.</li>
-                <li>Built queued WhatsApp reminders and reply-based attendance confirmations. Used database locks to keep QR kiosk scans and WhatsApp replies from overwriting each other.</li>
-                <li>Preserved historical rosters and officer statuses by date, generated official PDF reports, and kept personal identifiers out of TV and kiosk responses.</li>
-                <li>Maintained automated tests, supported Docker deployments, and restored WhatsApp reminders after a gateway compatibility outage.</li>
-                <li><strong>Stack:</strong> Laravel, PHP, React, TypeScript, PostgreSQL, Docker Compose, Nginx.</li>
+                <li data-i18n="silapontiRole" data-i18n-html><strong>My role:</strong> full-stack developer. I took over the live system and became its main backend and web contributor.</li>
+                <li data-i18n="silapontiAttendance">Built WhatsApp reminders and reply-based attendance. Database locks prevent conflicts with QR kiosk scans.</li>
+                <li data-i18n="silapontiRecords">Preserved historical rosters, generated official PDFs, and protected personal data on kiosks and TV dashboards.</li>
+                <li data-i18n="silapontiRelease">Maintained automated tests and Docker releases, and restored reminders after a WhatsApp gateway outage.</li>
+                <li data-i18n="silapontiStack" data-i18n-html><strong>Stack:</strong> Laravel, PHP, React, TypeScript, PostgreSQL, Docker Compose, Nginx.</li>
               </ul>
             </div>
             <figure class="project-flow">
-              <figcaption class="mono">Duty attendance workflow</figcaption>
+              <figcaption data-i18n="silapontiFlow" class="mono">Duty attendance workflow</figcaption>
               <ol>
-                <li><strong>Schedule</strong><span>Set shifts and squads for each period</span></li>
-                <li><strong>Attendance</strong><span>Capture WhatsApp replies and kiosk scans</span></li>
-                <li><strong>Reporting</strong><span>Review attendance by date</span></li>
+                <li><strong data-i18n="silapontiSchedule">Schedule</strong><span data-i18n="silapontiShifts">Set shifts and squads for each period</span></li>
+                <li><strong data-i18n="silapontiCheckIn">Attendance</strong><span data-i18n="silapontiCapture">Capture WhatsApp replies and kiosk scans</span></li>
+                <li><strong data-i18n="silapontiReporting">Reporting</strong><span data-i18n="silapontiReview">Review attendance by date</span></li>
               </ol>
             </figure>
           </article>
@@ -351,31 +353,31 @@
           <article class="project project-panel">
             <div class="project__device">
               <div class="mini-phone mini-phone--embed">
-                <iframe class="mini-phone__frame" src="https://makroku.vivoy51577.workers.dev/"
+                <iframe data-i18n="makrokuFrame" data-i18n-attr="title" class="mini-phone__frame" src="https://makroku.vivoy51577.workers.dev/"
                         title="MakroKu running live" loading="lazy" tabindex="-1"
                         referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
               </div>
-              <p class="project__mock-note mono">the real app · scroll it, try it</p>
+              <p data-i18n="livePreview" class="project__mock-note mono">the real app · scroll it, try it</p>
             </div>
             <div class="project__body">
-              <p class="project__meta mono">Jul 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
+              <p data-i18n="makrokuMeta" data-i18n-html class="project__meta mono">Jul 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
               <h3 class="project__title">MakroKu</h3>
-              <p class="project__problem">
+              <p data-i18n="makrokuDescription" class="project__problem">
                 A calorie and macro calculator for people who lift. It works out your basal metabolic
                 rate with the Mifflin St Jeor equation, scales it by how much you train, then adjusts
                 the target for cutting, maintenance, or bulking.
               </p>
               <ul class="project__points">
-                <li><strong>My role:</strong> sole developer, from the nutrition maths to the interface and the deploy.</li>
-                <li>Every formula is a pure function covered by <strong>183 passing unit tests</strong>, so the numbers can be checked without touching the UI.</li>
-                <li>Grew past the calculator into meal logging against an Indonesian food database, typo-tolerant search, a barcode scanner, and a weight chart that revises the target when the scale disagrees with the formula.</li>
-                <li>Local-first: fully usable offline with no account, and cloud sync is opt-in rather than assumed.</li>
-                <li>Held the main bundle under a measured <strong>85 kB gzipped</strong> by reaching for native browser APIs instead of libraries for share images, PDF export, barcode scanning, and page transitions.</li>
-                <li><strong>Stack:</strong> React, Vite, Tailwind CSS, installable as a PWA, deployed on Cloudflare Workers.</li>
+                <li data-i18n="makrokuRole" data-i18n-html><strong>My role:</strong> sole developer, from the nutrition maths to the interface and the deploy.</li>
+                <li data-i18n="makrokuTests" data-i18n-html>Every formula is a pure function covered by <strong>183 passing unit tests</strong>, so the numbers can be checked without touching the UI.</li>
+                <li data-i18n="makrokuFeatures">Grew past the calculator into meal logging against an Indonesian food database, typo-tolerant search, a barcode scanner, and a weight chart that revises the target when the scale disagrees with the formula.</li>
+                <li data-i18n="makrokuOffline">Local-first: fully usable offline with no account, and cloud sync is opt-in rather than assumed.</li>
+                <li data-i18n="makrokuBundle" data-i18n-html>Held the main bundle under a measured <strong>85 kB gzipped</strong> by reaching for native browser APIs instead of libraries for share images, PDF export, barcode scanning, and page transitions.</li>
+                <li data-i18n="makrokuStack" data-i18n-html><strong>Stack:</strong> React, Vite, Tailwind CSS, installable as a PWA, deployed on Cloudflare Workers.</li>
               </ul>
               <p class="project__links mono">
-                <a class="tag tag--link" href="https://makroku.vivoy51577.workers.dev/" target="_blank" rel="noopener">Open the live app ↗</a>
-                <a class="tag tag--link" href="https://github.com/Deterlicious/Campaign-Vibe-Coding" target="_blank" rel="noopener">Read the code ↗</a>
+                <a data-i18n="openLive" class="tag tag--link" href="https://makroku.vivoy51577.workers.dev/" target="_blank" rel="noopener">Open the live app ↗</a>
+                <a data-i18n="readCode" class="tag tag--link" href="https://github.com/Deterlicious/Campaign-Vibe-Coding" target="_blank" rel="noopener">Read the code ↗</a>
               </p>
             </div>
           </article>
@@ -384,31 +386,31 @@
           <article class="project project-panel">
             <div class="project__device">
               <div class="mini-phone mini-phone--embed">
-                <iframe class="mini-phone__frame" src="https://bagiyuk.vivoy51577.workers.dev/"
+                <iframe data-i18n="bagiyukFrame" data-i18n-attr="title" class="mini-phone__frame" src="https://bagiyuk.vivoy51577.workers.dev/"
                         title="BagiYuk running live" loading="lazy"
                         referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
               </div>
-              <p class="project__mock-note mono">the real app · scroll it, try it</p>
+              <p data-i18n="livePreview" class="project__mock-note mono">the real app · scroll it, try it</p>
             </div>
             <div class="project__body">
-              <p class="project__meta mono">Personal project · 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
+              <p data-i18n="bagiyukMeta" data-i18n-html class="project__meta mono">Personal project · 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
               <h3 class="project__title">BagiYuk</h3>
-              <p class="project__problem">
+              <p data-i18n="bagiyukDescription" class="project__problem">
                 Splitting a restaurant bill by item, without the arguing. Photograph the receipt, check
                 what was read, add everyone, tap who had what, and share the final split. Five steps,
                 mobile first, and it still works if the camera never gets involved.
               </p>
               <ul class="project__points">
-                <li><strong>My role:</strong> full-stack product engineer, solo. My own project rather than course work.</li>
-                <li>The money logic is deterministic: shared items, proportional tax and service, discounts, rounding, and reconciliation. Rupiah are stored as <strong>integers</strong>, so floating-point cannot quietly lose a hundred rupiah.</li>
-                <li>Swapped an early remote-AI approach for <strong>on-device OCR</strong>, running a pretrained PaddleOCR model in the browser through a Web Worker and WASM, so receipt photos are never uploaded or stored.</li>
-                <li>OCR is treated as an editable assistant, never the source of truth: every field can be corrected, and the whole flow works by manual entry.</li>
-                <li>Covered by unit tests on the money allocation and <strong>Playwright</strong> end-to-end tests across mobile and desktop.</li>
-                <li><strong>Stack:</strong> Next.js, TypeScript, PaddleOCR.js, Vitest, Playwright, shipped to Cloudflare Workers with OpenNext and Wrangler.</li>
+                <li data-i18n="bagiyukRole" data-i18n-html><strong>My role:</strong> full-stack product engineer, solo. My own project rather than course work.</li>
+                <li data-i18n="bagiyukMoney" data-i18n-html>The money logic is deterministic: shared items, proportional tax and service, discounts, rounding, and reconciliation. Rupiah are stored as <strong>integers</strong>, so floating-point cannot quietly lose a hundred rupiah.</li>
+                <li data-i18n="bagiyukOcr" data-i18n-html>Swapped an early remote-AI approach for <strong>on-device OCR</strong>, running a pretrained PaddleOCR model in the browser through a Web Worker and WASM, so receipt photos are never uploaded or stored.</li>
+                <li data-i18n="bagiyukManual">OCR is treated as an editable assistant, never the source of truth: every field can be corrected, and the whole flow works by manual entry.</li>
+                <li data-i18n="bagiyukTests" data-i18n-html>Covered by unit tests on the money allocation and <strong>Playwright</strong> end-to-end tests across mobile and desktop.</li>
+                <li data-i18n="bagiyukStack" data-i18n-html><strong>Stack:</strong> Next.js, TypeScript, PaddleOCR.js, Vitest, Playwright, shipped to Cloudflare Workers with OpenNext and Wrangler.</li>
               </ul>
               <p class="project__links mono">
-                <a class="tag tag--link" href="https://bagiyuk.vivoy51577.workers.dev/" target="_blank" rel="noopener">Open the live app ↗</a>
-                <a class="tag tag--link" href="https://github.com/Deterlicious/BagiYuk" target="_blank" rel="noopener">Read the code ↗</a>
+                <a data-i18n="openLive" class="tag tag--link" href="https://bagiyuk.vivoy51577.workers.dev/" target="_blank" rel="noopener">Open the live app ↗</a>
+                <a data-i18n="readCode" class="tag tag--link" href="https://github.com/Deterlicious/BagiYuk" target="_blank" rel="noopener">Read the code ↗</a>
               </p>
             </div>
           </article>
@@ -416,43 +418,43 @@
           <!-- Sign Master -->
           <article class="project project-panel">
             <div class="project__device">
-              <button class="sm-launch" data-sm-open type="button" aria-haspopup="dialog" aria-label="Open the Sign Master interactive prototype">
+              <button data-i18n="signMasterOpenLabel" data-i18n-attr="aria-label" class="sm-launch" data-sm-open type="button" aria-haspopup="dialog" aria-label="Open the Sign Master interactive prototype">
                 <span class="mini-phone mini-phone--live" aria-hidden="true">
                   <img src="assets/signmaster/home.png" alt="" width="412" height="713" loading="lazy">
                   <span class="sm-launch__play">▶</span>
                 </span>
-                <span class="sm-launch__cta mono">Try the prototype</span>
+                <span data-i18n="signMasterTry" class="sm-launch__cta mono">Try the prototype</span>
               </button>
-              <p class="project__mock-note mono">real app UI · tap through the actual screens</p>
+              <p data-i18n="signMasterPreview" class="project__mock-note mono">real app UI · tap through the actual screens</p>
             </div>
             <div class="project__body">
-              <p class="project__meta mono">Bangkit Capstone · Oct – Dec 2024</p>
+              <p data-i18n="signMasterMeta" class="project__meta mono">Bangkit Capstone · Oct – Dec 2024</p>
               <h3 class="project__title">Sign Master</h3>
-              <p class="project__problem">
+              <p data-i18n="signMasterDescription" class="project__problem">
                 A sign-language learning app for the deaf and hard-of-hearing community and the
                 people around them. It pairs ML gesture recognition with structured lessons,
                 built by a cross-functional Bangkit capstone team.
               </p>
               <ul class="project__points">
-                <li><strong>My role:</strong> Android developer. I built the quiz module in Kotlin and wired it to the backend API.</li>
-                <li><strong>Stack:</strong> Kotlin, Android Jetpack, REST API, ML model output integration.</li>
-                <li>Implemented scoring, quiz retry, and a VIP subscription feature.</li>
-                <li>Wired machine-learning model output into the learning material UI.</li>
+                <li data-i18n="signMasterRole" data-i18n-html><strong>My role:</strong> Android developer. I built the quiz module in Kotlin and wired it to the backend API.</li>
+                <li data-i18n="signMasterStack" data-i18n-html><strong>Stack:</strong> Kotlin, Android Jetpack, REST API, ML model output integration.</li>
+                <li data-i18n="signMasterQuiz">Implemented scoring, quiz retry, and a VIP subscription feature.</li>
+                <li data-i18n="signMasterMl">Wired machine-learning model output into the learning material UI.</li>
               </ul>
               <p class="project__links mono">
-                <button class="tag tag--link" data-sm-open type="button">▶ Interactive prototype</button>
-                <a class="tag tag--link" href="https://github.com/Bangkit-Capstone-Project-C242-PS363" target="_blank" rel="noopener">GitHub org ↗</a>
+                <button data-i18n="signMasterLink" class="tag tag--link" data-sm-open type="button">▶ Interactive prototype</button>
+                <a data-i18n="signMasterGitHub" class="tag tag--link" href="https://github.com/Bangkit-Capstone-Project-C242-PS363" target="_blank" rel="noopener">GitHub org ↗</a>
               </p>
             </div>
           </article>
 
           <!-- GitHub CTA -->
           <article class="project-panel project-panel--more">
-            <p class="mono project-panel__more-kicker">// and the rest</p>
-            <a class="project-panel__more-link" data-magnetic href="https://github.com/Deterlicious" target="_blank" rel="noopener">
+            <p data-i18n="moreSubtitle" class="mono project-panel__more-kicker">// and the rest</p>
+            <a data-i18n="moreLink" class="project-panel__more-link" data-magnetic href="https://github.com/Deterlicious" target="_blank" rel="noopener">
               More on GitHub ↗
             </a>
-            <p class="project-panel__more-note">Experiments, coursework, and whatever I’m taking apart this month.</p>
+            <p data-i18n="moreDescription" class="project-panel__more-note">Experiments, coursework, and whatever I’m taking apart this month.</p>
           </article>
 
         </div>
@@ -471,66 +473,66 @@
     <!-- ============ EXPERIENCE — contained ============ -->
     <section class="section" id="experience" data-bg-light="#E9EDF7" data-bg-dark="#151A29">
       <div class="section__head">
-        <h2 class="section__title">Experience &amp; education</h2>
-        <p class="section__kicker mono">newest first</p>
+        <h2 data-i18n="experienceTitle" class="section__title">Experience &amp; education</h2>
+        <p data-i18n="experienceSubtitle" class="section__kicker mono">newest first</p>
       </div>
       <ol class="timeline">
         <li class="timeline__item">
-          <p class="timeline__when mono">Project</p>
+          <p data-i18n="timeProject" class="timeline__when mono">Project</p>
           <div>
-            <h3 class="timeline__what">Frontend Developer · SIGMA</h3>
-            <p class="timeline__detail">Developed the Next.js frontend for state asset monitoring at Lapas Narkotika Kelas IIA Kasongan, from mobile inspections and inventory dashboards through release verification and staff training.</p>
+            <h3 data-i18n="sigmaExperience" class="timeline__what">Frontend Developer · SIGMA</h3>
+            <p data-i18n="sigmaExperienceDetail" class="timeline__detail">Developed the Next.js frontend for state asset monitoring at Lapas Narkotika Kelas IIA Kasongan, from mobile inspections and inventory dashboards through release verification and staff training.</p>
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">Aug – Oct 2026</p>
+          <p data-i18n="timeSilaponti" class="timeline__when mono">Aug – Oct 2026</p>
           <div>
-            <h3 class="timeline__what">Full-Stack Developer · SILAPONTI-KAMTIB</h3>
-            <p class="timeline__detail">Took over a live duty scheduling and attendance system, improving the Laravel API, React admin app, QR kiosk integration, and WhatsApp workflows.</p>
+            <h3 data-i18n="silapontiExperience" class="timeline__what">Full-Stack Developer · SILAPONTI-KAMTIB</h3>
+            <p data-i18n="silapontiExperienceDetail" class="timeline__detail">Took over a live duty scheduling and attendance system, improving the Laravel API, React admin app, QR kiosk integration, and WhatsApp workflows.</p>
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">Dec 2025 – now</p>
+          <p data-i18n="timeTachyon" class="timeline__when mono">Dec 2025 – now</p>
           <div>
-            <h3 class="timeline__what">Flutter Developer &amp; Frontend Engineer · Tachyon Tech Labs <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
-            <p class="timeline__detail">Full-time. I own the Flutter client of a multi-tenant POS and ERP platform for food and beverage businesses, from the cashier and warehouse modules to the networking layer underneath them.</p>
+            <h3 data-i18n="tachyonExperience" data-i18n-html class="timeline__what">Flutter Developer &amp; Frontend Engineer · Tachyon Tech Labs <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
+            <p data-i18n="tachyonExperienceDetail" class="timeline__detail">Full-time. I own the Flutter client of a multi-tenant POS and ERP platform for food and beverage businesses, from the cashier and warehouse modules to the networking layer underneath them.</p>
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">2026 – now</p>
+          <p data-i18n="timeUt" class="timeline__when mono">2026 – now</p>
           <div>
-            <h3 class="timeline__what">Bachelor’s Degree in Information Systems · Universitas Terbuka</h3>
-            <p class="timeline__detail">In progress, alongside full-time work.</p>
+            <h3 data-i18n="utExperience" class="timeline__what">Bachelor’s Degree in Information Systems · Universitas Terbuka</h3>
+            <p data-i18n="utExperienceDetail" class="timeline__detail">In progress, alongside full-time work.</p>
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">May – Dec 2024</p>
+          <p data-i18n="timeBangkit" class="timeline__when mono">May – Dec 2024</p>
           <div>
-            <h3 class="timeline__what">Android Developer Path · Bangkit Academy 2024 Batch 2</h3>
-            <p class="timeline__detail">By Google, GoTo &amp; Traveloka. Intensive Kotlin + Jetpack training, clean architecture, capstone with a cross-functional team.</p>
+            <h3 data-i18n="bangkitExperience" class="timeline__what">Android Developer Path · Bangkit Academy 2024 Batch 2</h3>
+            <p data-i18n="bangkitExperienceDetail" class="timeline__detail">By Google, GoTo &amp; Traveloka. Intensive Kotlin + Jetpack training, clean architecture, capstone with a cross-functional team.</p>
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">2022 – 2025</p>
+          <p data-i18n="timePolnep" class="timeline__when mono">2022 – 2025</p>
           <div>
-            <h3 class="timeline__what">Associate’s Degree in Informatics · Politeknik Negeri Pontianak</h3>
-            <p class="timeline__detail">Diploma 3, A.Md.Kom.</p>
+            <h3 data-i18n="polnepExperience" class="timeline__what">Associate’s Degree in Informatics · Politeknik Negeri Pontianak</h3>
+            <p data-i18n="polnepExperienceDetail" class="timeline__detail">Diploma 3, A.Md.Kom.</p>
           </div>
         </li>
       </ol>
 
       <details class="certs">
-        <summary class="certs__summary mono">Certifications &amp; training (9)</summary>
+        <summary data-i18n="certifications" class="certs__summary mono">Certifications &amp; training (9)</summary>
         <ul class="certs__list">
-          <li>Bangkit Academy 2024 · Android Developer Path</li>
-          <li>Junior Mobile Programmer · VSGA, Digital Talent Scholarship 2024</li>
+          <li data-i18n="certBangkit">Bangkit Academy 2024 · Android Developer Path</li>
+          <li data-i18n="certVsg">Junior Mobile Programmer · VSGA, Digital Talent Scholarship 2024</li>
           <li>Dicoding · Belajar Fundamental Aplikasi Android</li>
           <li>Dicoding · Belajar Membuat Aplikasi Android untuk Pemula</li>
           <li>Dicoding · Memulai Pemrograman dengan Kotlin</li>
           <li>Dicoding · Belajar Penerapan Machine Learning untuk Android</li>
           <li>Dicoding · Belajar Dasar AI</li>
-          <li>Hacktiv8 · AI Productivity &amp; AI API Integration for Developers</li>
-          <li>ID Camp · AI Multi Platform Developer</li>
+          <li data-i18n="certHacktiv8">Hacktiv8 · AI Productivity &amp; AI API Integration for Developers</li>
+          <li data-i18n="certIdecamp">ID Camp · AI Multi Platform Developer</li>
         </ul>
       </details>
     </section>
@@ -538,10 +540,10 @@
     <!-- ============ CONTACT — full-bleed dark finale ============ -->
     <section class="section--contact" id="contact" data-bg-light="#131722" data-bg-dark="#0B0E16">
       <div class="contact-final">
-        <p class="contact-final__kicker mono">// open to mobile roles &amp; freelance</p>
+        <p data-i18n="contactSubtitle" class="contact-final__kicker mono">// open to mobile roles &amp; freelance</p>
         <h2 class="contact__title">
-          <span class="contact__row">Building something mobile?</span>
-          <span class="contact__row">My inbox is open.</span>
+          <span data-i18n="contactLineOne" class="contact__row">Building something mobile?</span>
+          <span data-i18n="contactLineTwo" class="contact__row">My inbox is open.</span>
         </h2>
         <a class="contact__mega" data-magnetic href="mailto:vivoy51577@gmail.com">vivoy51577@gmail.com</a>
         <div class="contact__links">
@@ -550,7 +552,7 @@
         </div>
       </div>
       <footer class="footer">
-        <p class="mono">© <span id="year"></span> Aziz Nur Ashidiq. Hand-built with HTML, CSS &amp; JS, animated with GSAP + Lenis.</p>
+        <p class="mono">© <span id="year"></span> Aziz Nur Ashidiq. <span data-i18n="credits" class="footer__credits">Hand-built with HTML, CSS &amp; JS, animated with GSAP + Lenis.</span></p>
       </footer>
     </section>
   </main>
@@ -558,25 +560,26 @@
   <!-- ============ Sign Master interactive prototype ============ -->
   <div id="sm-modal" class="sm-modal" hidden>
     <div class="sm-modal__backdrop" data-sm-close></div>
-    <div class="sm-modal__card" role="dialog" aria-modal="true" aria-label="Sign Master interactive prototype">
+    <div data-i18n="signMasterDialog" data-i18n-attr="aria-label" class="sm-modal__card" role="dialog" aria-modal="true" aria-label="Sign Master interactive prototype">
       <div class="sm-modal__head">
-        <p class="sm-modal__title mono">Sign Master <span>· interactive UI prototype</span></p>
-        <button class="sm-modal__close" data-sm-close type="button" aria-label="Close prototype">✕</button>
+        <p class="sm-modal__title mono">Sign Master <span data-i18n="signMasterDialogSubtitle">· interactive UI prototype</span></p>
+        <button data-i18n="signMasterClose" data-i18n-attr="aria-label" class="sm-modal__close" data-sm-close type="button" aria-label="Close prototype">✕</button>
       </div>
       <div class="sm-stage">
         <div class="sm-phone">
-          <img id="sm-screen" class="sm-screen" alt="Sign Master app screen" width="412" height="713">
+          <img data-i18n="signMasterAlt" data-i18n-attr="alt" id="sm-screen" class="sm-screen" alt="Sign Master app screen" width="412" height="713">
           <div id="sm-hotspots" class="sm-hotspots"></div>
         </div>
       </div>
       <div class="sm-toolbar">
-        <button class="sm-ctl" id="sm-back" type="button">← Back</button>
-        <button class="sm-ctl" id="sm-home" type="button">⌂ Home</button>
-        <span class="sm-toolbar__hint mono">tap the buttons · API is offline, so this is a UI walkthrough</span>
+        <button data-i18n="signMasterBack" class="sm-ctl" id="sm-back" type="button">← Back</button>
+        <button data-i18n="signMasterHome" class="sm-ctl" id="sm-home" type="button">⌂ Home</button>
+        <span data-i18n="signMasterHint" class="sm-toolbar__hint mono">tap the buttons · API is offline, so this is a UI walkthrough</span>
       </div>
     </div>
   </div>
 
+  <script defer src="language.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>

@@ -1,0 +1,228 @@
+/* Indonesian copy for the portfolio. English comes from index.html. */
+(function () {
+  "use strict";
+
+  const indonesian = {
+    "pageTitle": "Aziz Nur Ashidiq — Pengembang Aplikasi Seluler & Web",
+    "pageDescription": "Aziz Nur Ashidiq (Ajis), pengembang aplikasi seluler dan web. Saya membuat aplikasi bisnis dengan Flutter serta sistem inventaris, jadwal piket, dan presensi.",
+    "skipLink": "Langsung ke konten",
+    "navigationLabel": "Bagian portofolio",
+    "about": "Tentang",
+    "skills": "Keahlian",
+    "projects": "Proyek",
+    "experience": "Pengalaman",
+    "contact": "Kontak",
+    "themeLabel": "Ganti tema warna",
+    "heroLineOne": "Saya membuat aplikasi",
+    "heroLineTwo": "untuk operasional bisnis.",
+    "heroDescription": "Saya memulai dengan <strong>Kotlin</strong> dan <strong>Flutter</strong>, lalu merambah pengembangan web. Saya menangani aplikasi Flutter untuk platform POS dan ERP multitenan di bidang makanan dan minuman. Proyek web saya mencakup pemantauan aset, jadwal piket, dan presensi.",
+    "seeProjects": "Lihat proyek",
+    "phoneLabel": "Demo interaktif tentang saya. Gunakan tab untuk berpindah layar.",
+    "phoneNow": "Kini",
+    "phoneStack": "Teknologi",
+    "phoneBuilding": "// sedang dikerjakan",
+    "phoneTools": "// teknologi sehari-hari",
+    "phoneReach": "// hubungi saya",
+    "phoneProject": "Frontend Flutter di Tachyon Tech Labs untuk kasir, transaksi, inventaris, hak akses, dan reservasi.",
+    "phoneStatus": "<span class=\"pulse\" aria-hidden=\"true\"></span> aktif di produksi",
+    "phoneKotlin": "<span class=\"mono\">Kotlin</span> Android native",
+    "phoneFlutter": "<span class=\"mono\">Flutter</span> lintas platform",
+    "phoneApi": "<span class=\"mono\">REST</span> integrasi API",
+    "phoneGit": "<span class=\"mono\">Git</span> + kerja tim Agile",
+    "email": "Surel",
+    "phoneTabsLabel": "Layar demo aplikasi",
+    "phoneHint": "↑ coba ketuk tab",
+    "scrollHint": "gulir <span class=\"hero__scroll-arrow\">↓</span>",
+    "marquee": "Kotlin · Flutter · Dart · REST API · POS · Reservasi · Gudang · UI responsif · Komponen yang dapat dipakai ulang · Clean Architecture · ",
+    "aboutSubtitle": "sekilas tentang saya",
+    "portraitAlt": "Aziz Nur Ashidiq berdiri di pantai memakai jaket denim hitam dan menatap kamera.",
+    "portraitNote": "// di luar layar",
+    "aboutBusiness": "Saya membuat aplikasi yang mendukung operasional bisnis sehari-hari. Saat ini saya menangani platform POS dan ERP multitenan dengan <strong>Flutter</strong>. Di aplikasi kasir, layar yang macet bisa langsung menyebabkan antrean.",
+    "aboutBangkit": "Saya mempelajari Kotlin, Jetpack, dan Clean Architecture di <strong>Bangkit Academy</strong>. Saya memisahkan <strong>komponen yang bisa dipakai ulang</strong> sejak awal, merancang tampilan untuk ponsel hingga tablet, dan memasukkan <strong>integrasi API</strong>, status pemuatan, validasi, serta penanganan galat ke dalam desain.",
+    "aboutQuality": "Saya memperhatikan hal-hal yang mudah luput, seperti transaksi yang tetap lancar, pesan galat yang jelas, dan kode yang mudah dibaca rekan tim. Di web, <strong>MakroKu</strong> menggunakan 183 uji unit untuk memeriksa rumus gizi. <strong>BagiYuk</strong> menyimpan rupiah sebagai bilangan bulat dan membaca struk di perangkat pengguna untuk menjaga ketepatan pembagian dan privasi foto.",
+    "aboutInstitutional": "Di <strong>SIGMA</strong>, saya mengembangkan frontend pemantauan Barang Milik Negara dan melatih staf. Di <strong>SILAPONTI-KAMTIB</strong>, saya mengambil alih sistem jadwal piket dan presensi yang sudah berjalan, mulai dari API Laravel dan aplikasi React hingga rilis produksi. Saya juga sedang menyelesaikan studi S1 Sistem Informasi di Universitas Terbuka.",
+    "basedIn": "Domisili",
+    "role": "Peran",
+    "since": "Sejak",
+    "focus": "Fokus",
+    "flutterRole": "Pengembang Flutter di Tachyon Tech Labs",
+    "dec2025": "Des 2025",
+    "skillsSubtitle": "yang saya gunakan",
+    "skillLanguages": "Bahasa pemrograman & framework",
+    "skillWeb": "Web",
+    "skillArchitecture": "Arsitektur & integrasi",
+    "skillTesting": "Pengujian & rilis",
+    "skillTools": "Alat & cara kerja",
+    "skillHtml": "HTML dan CSS",
+    "layeredArchitecture": "Arsitektur berlapis",
+    "reusableComponents": "Pustaka komponen yang bisa dipakai ulang",
+    "responsiveUi": "UI responsif yang mengutamakan ponsel",
+    "apiIntegration": "Integrasi REST API",
+    "auth": "Autentikasi dan pembaruan token",
+    "tenantScope": "Pemisahan data antartenan",
+    "accessControl": "Akses berbasis peran",
+    "clientValidation": "Validasi di sisi klien",
+    "wcag": "Aksesibilitas WCAG",
+    "deviceOcr": "OCR di perangkat",
+    "mlIntegration": "Integrasi keluaran model ML",
+    "unitTesting": "Uji unit",
+    "e2eTesting": "Pengujian menyeluruh (E2E)",
+    "gitGithub": "Git dan GitHub",
+    "debugging": "Penelusuran galat",
+    "performance": "Optimasi kinerja",
+    "teamLead": "Memimpin tim kecil",
+    "remoteWork": "Kerja jarak jauh lintas negara",
+    "posTotal": "TOTAL",
+    "posPreview": "ilustrasi tampilan aplikasi",
+    "posMeta": "Tachyon Tech Labs · Des 2025 – sekarang · <span class=\"tag tag--live\"><span class=\"pulse\" aria-hidden=\"true\"></span>dalam pengembangan</span>",
+    "posTitle": "POS & ERP untuk bisnis makanan dan minuman",
+    "posDescription": "Platform SaaS multitenan untuk kasir, reservasi, inventaris, dan gudang. Satu backend melayani banyak tenan, dengan tampilan yang dapat digunakan di ponsel dan tablet saat jam sibuk.",
+    "posRole": "<strong>Peran saya:</strong> menangani aplikasi Flutter. Satu basis kode melayani ponsel dan tablet dengan pemisahan data antartenan.",
+    "posModules": "Merilis modul kasir (katalog, keranjang, pajak, beberapa metode bayar, dan pengurangan stok optimistis), inventaris serta gudang (permintaan, persetujuan, surat jalan, transfer, dan rekonsiliasi penerimaan), pengelolaan pengguna serta peran, dan reservasi.",
+    "posPermissions": "Membuat ruang kerja sesuai izin agar staf gudang dan outlet hanya mengakses fitur serta lokasi yang menjadi tanggung jawab mereka.",
+    "posNetworking": "Memusatkan autentikasi, pembaruan token otomatis, pemisahan akses tenan, dan penanganan galat agar integrasi konsisten saat kontrak backend berubah.",
+    "posPerformance": "Mempercepat waktu muat yang dirasakan sekitar <strong>30%</strong> di ponsel Android spesifikasi rendah dengan render sesuai kebutuhan, cache gambar, isolasi penggambaran ulang, dan pengendalian rebuild.",
+    "posReliability": "Mengurangi crash dan waktu henti fitur sekitar <strong>20%</strong> dengan memperbaiki siklus proses asinkron dan menyelaraskan model data dengan perubahan backend.",
+    "posStack": "<strong>Teknologi:</strong> Flutter, Dart, arsitektur berlapis, pustaka komponen bersama, REST API.",
+    "posRepo": "repositori privat · proyek klien dalam pengembangan",
+    "sigmaDescription": "Aplikasi pemantauan Barang Milik Negara (BMN) yang menghubungkan pemeriksaan lapangan dengan pengelolaan inventaris dan pelaporan.",
+    "sigmaRole": "<strong>Peran saya:</strong> pengembang frontend. Saya mengintegrasikan API, sesi, dan navigasi untuk empat peran pengguna.",
+    "sigmaInspection": "Membuat alur pemeriksaan lewat ponsel dengan validasi, konfirmasi sekaligus, dan pemulihan draf per akun serta barang.",
+    "sigmaInventory": "Menambahkan pencarian inventaris, filter tersimpan, dasbor, pengingat Web Push, dan pratinjau label QR.",
+    "sigmaRelease": "Menguji dan mendampingi rilis, melatih staf, serta menulis panduan bergambar.",
+    "sigmaStack": "<strong>Teknologi:</strong> Next.js, React, TypeScript, TanStack Query, Tailwind CSS.",
+    "sigmaFlow": "Alur pemeriksaan BMN",
+    "sigmaUnit": "Petugas unit",
+    "sigmaManagers": "Pengelola BMN",
+    "sigmaLeaders": "Pimpinan",
+    "sigmaScan": "Pindai label QR dan catat temuan",
+    "sigmaReview": "Tinjau dan tindak lanjuti masalah",
+    "sigmaMonitor": "Pantau kondisi barang dan progres pemeriksaan",
+    "silapontiMeta": "Sistem internal · Agu – Okt 2026",
+    "silapontiDescription": "Sistem jadwal piket dan presensi yang digunakan sekitar 110 petugas di sebuah lembaga pemasyarakatan di Indonesia.",
+    "silapontiRole": "<strong>Peran saya:</strong> pengembang full-stack. Saya mengambil alih sistem yang sudah berjalan dan menjadi kontributor utama backend serta aplikasi web.",
+    "silapontiAttendance": "Membuat pengingat WhatsApp dan presensi dari balasan. Penguncian data mencegah konflik dengan pemindaian QR di kios.",
+    "silapontiRecords": "Menjaga riwayat regu, membuat PDF resmi, dan melindungi data pribadi pada kios serta dasbor TV.",
+    "silapontiRelease": "Memelihara tes otomatis dan rilis Docker, serta memulihkan pengingat setelah gangguan gateway WhatsApp.",
+    "silapontiStack": "<strong>Teknologi:</strong> Laravel, PHP, React, TypeScript, PostgreSQL, Docker Compose, Nginx.",
+    "silapontiFlow": "Alur presensi piket",
+    "silapontiSchedule": "Jadwal",
+    "silapontiCheckIn": "Presensi",
+    "silapontiReporting": "Pelaporan",
+    "silapontiShifts": "Atur sif dan regu untuk tiap periode",
+    "silapontiCapture": "Catat balasan WhatsApp dan pemindaian QR",
+    "silapontiReview": "Tinjau kehadiran berdasarkan tanggal",
+    "makrokuFrame": "Demo langsung MakroKu",
+    "livePreview": "aplikasi langsung · coba gulir",
+    "makrokuMeta": "Jul 2026 · <span class=\"tag tag--live\"><span class=\"pulse\" aria-hidden=\"true\"></span>aktif</span>",
+    "makrokuDescription": "Kalkulator kalori dan zat gizi makro bagi orang yang berlatih beban. Rumus Mifflin St Jeor menghitung metabolisme basal, lalu menyesuaikan target dengan tingkat aktivitas dan tujuan berat badan.",
+    "makrokuRole": "<strong>Peran saya:</strong> pengembang tunggal, dari rumus gizi, antarmuka, hingga publikasi aplikasi.",
+    "makrokuTests": "Setiap rumus berupa fungsi murni dan diperiksa oleh <strong>183 uji unit yang lulus</strong> secara terpisah dari antarmuka.",
+    "makrokuFeatures": "Menambahkan catatan makan dengan basis data pangan Indonesia, pencarian yang toleran terhadap salah ketik, pemindai kode batang, dan grafik berat yang membantu menyesuaikan target.",
+    "makrokuOffline": "Aplikasi dapat dipakai sepenuhnya secara luring tanpa akun. Pengguna bisa memilih untuk mengaktifkan sinkronisasi cloud.",
+    "makrokuBundle": "Menjaga ukuran bundel utama di bawah <strong>85 kB setelah gzip</strong> dengan memakai API bawaan peramban untuk berbagi gambar, ekspor PDF, pemindaian kode batang, dan transisi halaman.",
+    "makrokuStack": "<strong>Teknologi:</strong> React, Vite, Tailwind CSS, PWA yang dapat dipasang, dan Cloudflare Workers.",
+    "bagiyukFrame": "Demo langsung BagiYuk",
+    "bagiyukMeta": "Proyek pribadi · 2026 · <span class=\"tag tag--live\"><span class=\"pulse\" aria-hidden=\"true\"></span>aktif</span>",
+    "bagiyukDescription": "Bagi tagihan restoran per item. Foto struk, periksa hasil pembacaan, masukkan nama, tandai pesanan tiap orang, lalu bagikan hasilnya. Alurnya dirancang untuk ponsel dan mendukung input manual.",
+    "bagiyukRole": "<strong>Peran saya:</strong> pengembang full-stack tunggal untuk proyek pribadi ini.",
+    "bagiyukMoney": "Menghitung item bersama, pajak dan biaya layanan proporsional, diskon, pembulatan, serta rekonsiliasi. Rupiah disimpan sebagai <strong>bilangan bulat</strong> untuk menjaga ketepatan hitungan.",
+    "bagiyukOcr": "Memindahkan <strong>OCR ke perangkat pengguna</strong> menggunakan model PaddleOCR terlatih di peramban lewat Web Worker dan WASM. Foto struk diproses secara lokal.",
+    "bagiyukManual": "Pengguna bisa mengoreksi setiap hasil OCR atau memasukkan semua data secara manual.",
+    "bagiyukTests": "Memeriksa pembagian tagihan dengan uji unit dan alurnya di ponsel serta desktop dengan <strong>Playwright</strong>.",
+    "bagiyukStack": "<strong>Teknologi:</strong> Next.js, TypeScript, PaddleOCR.js, Vitest, Playwright, serta Cloudflare Workers dengan OpenNext dan Wrangler.",
+    "openLive": "Buka aplikasi ↗",
+    "readCode": "Lihat kode ↗",
+    "signMasterOpenLabel": "Buka prototipe interaktif Sign Master",
+    "signMasterTry": "Coba prototipe",
+    "signMasterPreview": "tampilan aplikasi asli · ketuk untuk menjelajah",
+    "signMasterMeta": "Proyek akhir Bangkit · Okt – Des 2024",
+    "signMasterDescription": "Aplikasi belajar bahasa isyarat untuk komunitas Tuli, orang dengan gangguan pendengaran, dan orang-orang di sekitarnya. Tim lintas disiplin Bangkit menggabungkan pengenalan gerakan berbasis ML dengan materi belajar terstruktur.",
+    "signMasterRole": "<strong>Peran saya:</strong> pengembang Android. Saya membuat modul kuis dengan Kotlin dan menghubungkannya ke API backend.",
+    "signMasterStack": "<strong>Teknologi:</strong> Kotlin, Android Jetpack, REST API, dan integrasi keluaran model ML.",
+    "signMasterQuiz": "Membuat penilaian, fitur mengulang kuis, dan langganan VIP.",
+    "signMasterMl": "Menampilkan keluaran model pembelajaran mesin pada materi belajar.",
+    "signMasterLink": "▶ Prototipe interaktif",
+    "signMasterGitHub": "Organisasi GitHub ↗",
+    "moreSubtitle": "// karya lainnya",
+    "moreLink": "Lihat karya lain di GitHub ↗",
+    "moreDescription": "Eksperimen, tugas kuliah, dan proyek yang sedang saya pelajari.",
+    "experienceTitle": "Pengalaman & pendidikan",
+    "experienceSubtitle": "dari yang terbaru",
+    "timeProject": "Proyek",
+    "sigmaExperience": "Pengembang Frontend · SIGMA",
+    "sigmaExperienceDetail": "Mengembangkan frontend Next.js untuk pemantauan BMN di Lapas Narkotika Kelas IIA Kasongan, dari pemeriksaan lewat ponsel dan dasbor inventaris hingga verifikasi rilis dan pelatihan staf.",
+    "timeSilaponti": "Agu – Okt 2026",
+    "silapontiExperience": "Pengembang Full-Stack · SILAPONTI-KAMTIB",
+    "silapontiExperienceDetail": "Mengambil alih sistem jadwal piket dan presensi yang sudah berjalan serta menyempurnakan API Laravel, aplikasi admin React, integrasi kios QR, dan alur WhatsApp.",
+    "timeTachyon": "Des 2025 – sekarang",
+    "tachyonExperience": "Pengembang Flutter & Frontend · Tachyon Tech Labs <span class=\"tag tag--live\"><span class=\"pulse\" aria-hidden=\"true\"></span>aktif</span>",
+    "tachyonExperienceDetail": "Purnawaktu. Menangani aplikasi Flutter untuk platform POS dan ERP multitenan di industri makanan dan minuman, dari modul kasir dan gudang hingga lapisan jaringan.",
+    "timeUt": "2026 – sekarang",
+    "utExperience": "S1 Sistem Informasi · Universitas Terbuka",
+    "utExperienceDetail": "Sedang menempuh studi sambil bekerja purnawaktu.",
+    "timeBangkit": "Mei – Des 2024",
+    "bangkitExperience": "Jalur Pengembang Android · Bangkit Academy 2024 Batch 2",
+    "bangkitExperienceDetail": "Program Google, GoTo, dan Traveloka. Pelatihan intensif Kotlin, Jetpack, dan Clean Architecture, serta proyek akhir dengan tim lintas disiplin.",
+    "timePolnep": "2022 – 2025",
+    "polnepExperience": "D3 Informatika · Politeknik Negeri Pontianak",
+    "polnepExperienceDetail": "Diploma 3, A.Md.Kom.",
+    "certifications": "Sertifikasi & pelatihan (9)",
+    "certBangkit": "Bangkit Academy 2024 · Jalur Pengembang Android",
+    "certVsg": "Pemrogram Aplikasi Seluler Junior · VSGA, Digital Talent Scholarship 2024",
+    "certHacktiv8": "Hacktiv8 · Produktivitas AI dan Integrasi API AI untuk Pengembang",
+    "certIdecamp": "ID Camp · Pengembang AI Multiplatform",
+    "contactSubtitle": "// terbuka untuk pekerjaan mobile dan lepas",
+    "contactLineOne": "Sedang membuat aplikasi seluler?",
+    "contactLineTwo": "Silakan hubungi saya.",
+    "credits": "Dibuat dengan HTML, CSS, dan JavaScript. Animasi menggunakan GSAP dan Lenis.",
+    "signMasterDialog": "Prototipe interaktif Sign Master",
+    "signMasterDialogSubtitle": "· prototipe antarmuka interaktif",
+    "signMasterClose": "Tutup prototipe",
+    "signMasterAlt": "Tampilan aplikasi Sign Master",
+    "signMasterBack": "← Kembali",
+    "signMasterHome": "⌂ Beranda",
+    "signMasterHint": "Ketuk tombol untuk menjelajah antarmuka. API tidak aktif pada demo ini."
+  };
+
+  const root = document.documentElement;
+  const toggle = document.getElementById("language-toggle");
+  const preference = "ajis-language";
+  const copy = [...document.querySelectorAll("[data-i18n]")].map((element) => {
+    const attribute = element.dataset.i18nAttr;
+    const property = element.hasAttribute("data-i18n-html") ? "innerHTML" : "textContent";
+    return {
+      element,
+      attribute,
+      property,
+      en: attribute ? element.getAttribute(attribute) : element[property],
+      id: indonesian[element.dataset.i18n],
+    };
+  });
+
+  function applyLanguage(language) {
+    copy.forEach((entry) => {
+      const { element, attribute, property } = entry;
+      const value = entry[language];
+      if (attribute) element.setAttribute(attribute, value);
+      else element[property] = value;
+    });
+    root.lang = language;
+    toggle.setAttribute("aria-pressed", String(language === "id"));
+  }
+
+  try {
+    if (localStorage.getItem(preference) === "id") applyLanguage("id");
+  } catch (error) { /* The toggle still works while storage is unavailable. */ }
+  toggle.hidden = false;
+
+  toggle.addEventListener("click", () => {
+    const language = root.lang === "id" ? "en" : "id";
+    document.dispatchEvent(new Event("portfolio:beforelanguagechange"));
+    applyLanguage(language);
+    try {
+      localStorage.setItem(preference, language);
+    } catch (error) { /* Keep the selected language for this page. */ }
+    document.dispatchEvent(new Event("portfolio:languagechange"));
+  });
+})();

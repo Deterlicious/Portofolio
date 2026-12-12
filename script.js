@@ -196,6 +196,34 @@
     var stack = [];
     var current = null;
     var lastFocus = null;
+    var screenLabels = {
+      login: ["sign in", "masuk"],
+      signup: ["registration", "pendaftaran"],
+      home: ["home", "beranda"],
+      study: ["lessons", "materi belajar"],
+      materiallist: ["lesson list", "daftar materi"],
+      materialdetail: ["lesson", "rincian materi"],
+      translate: ["translation", "terjemahan"],
+      scan: ["scanner", "pemindai"],
+      quizlist: ["quiz list", "daftar kuis"],
+      quizmenu: ["quiz menu", "menu kuis"],
+      quizquestion: ["quiz question", "soal kuis"],
+      quizresult: ["quiz result", "hasil kuis"],
+      profile: ["profile", "profil"],
+      editprofile: ["profile editor", "edit profil"],
+      news: ["news", "berita"]
+    };
+
+    function labelHotspot(button) {
+      var inIndonesian = root.lang === "id";
+      var target = button.dataset.destination;
+      if (target === "__close") {
+        button.setAttribute("aria-label", inIndonesian ? "Tutup prototipe" : "Close prototype");
+      } else {
+        var label = inIndonesian ? "Buka " + screenLabels[target][1] : "Open " + screenLabels[target][0];
+        button.setAttribute("aria-label", label);
+      }
+    }
 
     function render(key) {
       var scr = S[key];
@@ -211,7 +239,8 @@
         b.style.top = s.y + "%";
         b.style.width = s.w + "%";
         b.style.height = s.h + "%";
-        b.setAttribute("aria-label", s.to === "__close" ? "Close" : "Open " + s.to);
+        b.dataset.destination = s.to;
+        labelHotspot(b);
         b.addEventListener("click", function () { go(s.to); });
         hotLayer.appendChild(b);
       });
@@ -260,6 +289,9 @@
     });
     backBtn.addEventListener("click", back);
     homeBtn.addEventListener("click", goHome);
+    document.addEventListener("portfolio:languagechange", function () {
+      hotLayer.querySelectorAll(".sm-hotspot").forEach(labelHotspot);
+    });
     document.addEventListener("keydown", function (e) {
       if (modal.hidden) return;
       if (e.key === "Escape") close();
@@ -366,6 +398,8 @@
   }
 
   /* ---------- Hero: choreographed load (once) ---------- */
+  var heroSplits = [];
+  var heroTitle = document.querySelector(".hero__title");
   if (calm) {
     // Same sequence, opacity only: nothing slides, nothing splits into letters.
     gsap.timeline({ defaults: { ease: "power1.out" } })
@@ -378,7 +412,12 @@
   } else {
     var heroRows = document.querySelectorAll(".hero__row");
     if (typeof SplitType !== "undefined") {
-      heroRows.forEach(function (row) { new SplitType(row, { types: "words,chars" }); });
+      var heroLabel = Array.from(heroRows, function (row) { return row.textContent; }).join(" ");
+      heroTitle.setAttribute("aria-label", heroLabel);
+      heroRows.forEach(function (row) {
+        row.setAttribute("aria-hidden", "true");
+        heroSplits.push(new SplitType(row, { types: "words,chars" }));
+      });
     }
 
     var intro = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -424,23 +463,37 @@
   }
 
   /* ---------- Section titles: char reveal, both directions ---------- */
-  gsap.utils.toArray(".section__head").forEach(function (head) {
-    var title = head.querySelector(".section__title");
-    var kicker = head.querySelector(".section__kicker");
-    var tl = gsap.timeline({
-      scrollTrigger: { trigger: head, start: "top 82%", toggleActions: REPLAY },
-      defaults: { ease: "power3.out" }
-    });
+  function animateSectionHeadings() {
+    if (calm) return;
+    var splits = [];
+    var context = gsap.context(function () {
+      gsap.utils.toArray(".section__head").forEach(function (head) {
+        var title = head.querySelector(".section__title");
+        var kicker = head.querySelector(".section__kicker");
+        var tl = gsap.timeline({
+          scrollTrigger: { trigger: head, start: "top 82%", toggleActions: REPLAY },
+          defaults: { ease: "power3.out" }
+        });
 
-    if (!calm && typeof SplitType !== "undefined") {
-      var split = new SplitType(title, { types: "words,chars" });
-      title.style.overflow = "clip";
-      tl.from(split.chars, { yPercent: 120, duration: 0.55, stagger: 0.02 });
-    } else {
-      tl.from(title, { y: RISE, autoAlpha: 0, duration: 0.55 });
-    }
-    if (kicker) tl.from(kicker, { autoAlpha: 0, x: calm ? 0 : -12, duration: 0.4 }, "-=0.25");
-  });
+        if (typeof SplitType !== "undefined") {
+          title.setAttribute("aria-label", title.textContent.trim());
+          var split = new SplitType(title, { types: "words,chars" });
+          splits.push(split);
+          split.words.forEach(function (word) { word.setAttribute("aria-hidden", "true"); });
+          title.style.overflow = "clip";
+          tl.from(split.chars, { yPercent: 120, duration: 0.55, stagger: 0.02 });
+        } else {
+          tl.from(title, { y: RISE, autoAlpha: 0, duration: 0.55 });
+        }
+        if (kicker) tl.from(kicker, { autoAlpha: 0, x: -12, duration: 0.4 }, "-=0.25");
+      });
+    });
+    return function () {
+      context.revert();
+      splits.forEach(function (split) { split.revert(); });
+    };
+  }
+  var resetSectionHeadings = animateSectionHeadings();
 
   /* ---------- Scroll reveals: staggered groups, both directions ---------- */
   function revealUp(targets, trigger, stagger) {
@@ -492,15 +545,16 @@
 
   /* ---------- Projects: pinned horizontal swipe on wide screens ---------- */
   var projectsSection = document.getElementById("projects");
-  var projectsViewport = projectsSection.querySelector(".projects-viewport");
   var projectsTrack = projectsSection.querySelector(".projects-track");
   var dots = projectsSection.querySelectorAll(".projects-dot");
+  var projectPin;
+  var projectProgress;
 
   var mm = gsap.matchMedia();
 
   // Scroll-hijacking (pin + horizontal travel) is exactly what reduced motion
   // asks us to avoid, so calm mode always gets the plain vertical stack.
-  mm.add("(min-width: 900px)", function () {
+  mm.add("(min-width: 1280px) and (min-height: 900px)", function () {
     if (calm) return;
     projectsSection.classList.add("is-horizontal");
 
@@ -508,7 +562,7 @@
       return Math.max(projectsTrack.scrollWidth - window.innerWidth, 0);
     };
 
-    gsap.to(projectsTrack, {
+    projectPin = gsap.to(projectsTrack, {
       x: function () { return -getDist(); },
       ease: "none",
       scrollTrigger: {
@@ -524,7 +578,7 @@
           dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
         }
       }
-    });
+    }).scrollTrigger;
 
     // Panels drift in slightly as they enter the viewport horizontally.
     gsap.utils.toArray(".project-panel").forEach(function (panel) {
@@ -545,10 +599,11 @@
 
     return function () {
       projectsSection.classList.remove("is-horizontal");
+      projectPin = null;
     };
   });
 
-  mm.add(calm ? "all" : "(max-width: 899px)", function () {
+  mm.add(calm ? "all" : "(width < 1280px), (height < 900px)", function () {
     // Vertical stack: simple rise reveals + phone parallax per card.
     gsap.utils.toArray(".project-panel").forEach(function (panel) {
       gsap.from(panel, {
@@ -596,4 +651,26 @@
 
   /* ---------- Backdrop colors last, so pins are already measured ---------- */
   buildBackgroundJourney();
+
+  document.addEventListener("portfolio:beforelanguagechange", function () {
+    projectProgress = projectPin && projectPin.isActive ? projectPin.progress : null;
+    if (heroSplits.length) {
+      intro.progress(1);
+      heroSplits.forEach(function (split) { split.revert(); });
+      heroRows.forEach(function (row) { row.removeAttribute("aria-hidden"); });
+      heroTitle.removeAttribute("aria-label");
+      heroSplits = [];
+    }
+    if (resetSectionHeadings) resetSectionHeadings();
+  });
+
+  document.addEventListener("portfolio:languagechange", function () {
+    resetSectionHeadings = animateSectionHeadings();
+    ScrollTrigger.refresh();
+    if (projectPin && projectProgress !== null) {
+      var position = projectPin.start + (projectPin.end - projectPin.start) * projectProgress;
+      if (lenis) lenis.scrollTo(position, { immediate: true });
+      else window.scrollTo(0, position);
+    }
+  });
 })();

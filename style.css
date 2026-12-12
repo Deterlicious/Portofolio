@@ -197,8 +197,6 @@ html.anim .anim-hide { visibility: hidden; }
   gap: 0.5rem;
   align-items: center;
 }
-.topbar__nav + .topbar__actions { margin-left: 0; }
-
 .toggle {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -210,6 +208,17 @@ html.anim .anim-hide { visibility: hidden; }
   transition: color 0.15s, border-color 0.15s;
 }
 .toggle:hover { color: var(--ink); border-color: var(--muted); }
+
+#language-toggle {
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  white-space: nowrap;
+}
+:lang(en) #language-toggle .language-en,
+:lang(id) #language-toggle .language-id {
+  color: var(--accent);
+  font-weight: 700;
+}
 
 #theme-toggle { padding: 0.35rem 0.6rem; line-height: 0; }
 .toggle__icon {
@@ -240,8 +249,9 @@ html.anim .anim-hide { visibility: hidden; }
 
 .section__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.35rem 1rem;
   border-bottom: 2px solid var(--ink);
   padding-bottom: 0.6rem;
   margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
@@ -617,6 +627,8 @@ html.anim .anim-hide { visibility: hidden; }
 
 .project--workflow { grid-template-areas: "body" "flow"; }
 .project--workflow .project__body { grid-area: body; }
+.project--workflow .project__points { margin-bottom: 0; }
+.project--workflow .project__title { overflow-wrap: anywhere; }
 .project-flow {
   grid-area: flow;
   margin: 0;
@@ -789,6 +801,8 @@ html.anim .anim-hide { visibility: hidden; }
 }
 
 /* Horizontal swipe mode — applied by JS on wide screens with motion */
+#projects.is-horizontal { padding-top: 3.5rem; }
+.is-horizontal .section__head { margin-bottom: 1.25rem; }
 .is-horizontal .projects-track {
   display: flex;
   align-items: stretch;
@@ -800,12 +814,13 @@ html.anim .anim-hide { visibility: hidden; }
 }
 .is-horizontal .project-panel {
   flex-shrink: 0;
-  width: min(1040px, 76vw);
+  width: min(1040px, 85vw);
   margin: 0 !important;
   min-height: min(62vh, 620px);
   align-content: center;
 }
-.is-horizontal .projects-dots { display: flex; }
+.is-horizontal .project { padding: 1.5rem 2rem; }
+.is-horizontal .projects-dots { display: flex; padding-top: 0.65rem; }
 
 /* ---------- Timeline ---------- */
 .timeline {
@@ -929,9 +944,12 @@ html.anim .anim-hide { visibility: hidden; }
 .footer p { margin: 0; }
 
 /* ---------- Larger screens ---------- */
-@media (min-width: 720px) {
+@media (min-width: 800px) {
   .topbar__nav { display: flex; }
+  .topbar__actions { margin-left: 0; }
+}
 
+@media (min-width: 720px) {
   .hero__main {
     grid-template-columns: 1fr 0.95fr;
     align-items: center;
