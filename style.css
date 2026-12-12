@@ -3,7 +3,7 @@
    Direction: "Runtime" — a page that behaves like live software.
    Type: Bricolage Grotesque (display) · Instrument Sans (body)
          · JetBrains Mono (utility — Kotlin is JetBrains' language)
-   Motion: GSAP + ScrollTrigger + Lenis + SplitType (CDN)
+   Motion: native scrolling and optional GSAP effects
    ============================================================ */
 
 /* ---------- Tokens ---------- */
@@ -15,10 +15,11 @@
   --muted:     #5B6478;
   --accent:    #2B4BF2;  /* cobalt */
   --accent-ink:#FFFFFF;
-  --signal:    #E8590C;  /* sparing: "live / in progress" only */
+  --signal:    #A63F00;  /* sparing: "live / in progress" only */
   --line:      #C9D0DF;
 
   /* Contact finale is dark in BOTH themes — fixed colors, chosen not inherited */
+  --final-bg:     #131722;
   --final-fg:     #F2F4FA;
   --final-muted:  #9AA3BC;
   --final-accent: #7C90FF;
@@ -54,7 +55,7 @@
   --muted:     #5B6478;
   --accent:    #2B4BF2;
   --accent-ink:#FFFFFF;
-  --signal:    #E8590C;
+  --signal:    #A63F00;
   --line:      #C9D0DF;
 }
 :root[data-theme="dark"] {
@@ -72,7 +73,14 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-/* No CSS smooth scroll: Lenis drives scrolling when motion is allowed. */
+html {
+  background: var(--bg);
+  scroll-padding-block-start: 4rem;
+  scrollbar-gutter: stable;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   margin: 0;
@@ -94,7 +102,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* The scroll-tweened backdrop. GSAP tweens its background-color per section. */
+/* Background color follows the section in view. */
 #bg-layer {
   position: fixed;
   inset: 0;
@@ -140,10 +148,6 @@ img { max-width: 100%; }
 }
 .skip-link:focus { left: 0; }
 
-/* ---------- Animation scaffolding ---------- */
-html.anim .anim-hide { visibility: hidden; }
-
-.char, .word { display: inline-block; will-change: transform; }
 .hero__row, .contact__row { display: block; }
 
 /* ---------- Topbar ---------- */
@@ -394,8 +398,8 @@ html.anim .anim-hide { visibility: hidden; }
 }
 .phone__page { animation: page-in 0.25s ease; }
 @keyframes page-in {
-  from { opacity: 0; transform: translateX(10px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateX(10px); }
+  to   { transform: none; }
 }
 
 .phone__label { color: var(--muted); margin-bottom: 0.8rem; }
@@ -435,6 +439,7 @@ html.anim .anim-hide { visibility: hidden; }
 .phone__list--links a::after { content: " ↗"; color: var(--muted); }
 
 .phone__tabbar {
+  order: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line);
@@ -587,8 +592,7 @@ html.anim .anim-hide { visibility: hidden; }
   font-weight: 600;
 }
 
-/* ---------- Projects — swipe track ---------- */
-.projects-viewport { overflow: hidden; }
+/* ---------- Projects — native scroll gallery ---------- */
 
 /* Default (mobile / reduced motion): vertical stack, contained */
 .projects-track {
@@ -655,7 +659,7 @@ html.anim .anim-hide { visibility: hidden; }
   color: var(--muted);
 }
 .tag--live { color: var(--signal); border-color: color-mix(in srgb, var(--signal) 45%, transparent); }
-.tag--link { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration: none; font-weight: 600; }
+.tag--link { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration: none; font-weight: 600; }
 .tag--link:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
 /* Mini phone mocks (honest placeholders, drawn in CSS) */
@@ -729,7 +733,7 @@ html.anim .anim-hide { visibility: hidden; }
 
 .project__mock-note {
   color: var(--muted);
-  margin-top: 2rem; /* clearance for the ±26px phone parallax */
+  margin-top: 1rem;
   font-size: 0.7rem;
 }
 
@@ -782,45 +786,58 @@ html.anim .anim-hide { visibility: hidden; }
 .project-panel__more-link:hover { color: var(--accent); }
 .project-panel__more-note { color: var(--muted); max-width: 34ch; margin: 0; }
 
-/* Pagination dots — app-style page indicator (horizontal mode only) */
-.projects-dots {
-  display: none;
-  justify-content: center;
-  gap: 0.55rem;
-  padding-top: 1.6rem;
-}
+.projects-dots:not([hidden]) { display: flex; margin-inline-start: auto; }
 .projects-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--line);
-  transition: background-color 0.25s, transform 0.25s;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
-.projects-dot.is-active {
+.projects-dot::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.projects-dot:hover::before,
+.projects-dot[aria-current="true"]::before {
   background: var(--accent);
-  transform: scale(1.3);
+  border-color: var(--accent);
 }
 
-/* Horizontal swipe mode — applied by JS on wide screens with motion */
-#projects.is-horizontal { padding-top: 3.5rem; }
-.is-horizontal .section__head { margin-bottom: 1.25rem; }
-.is-horizontal .projects-track {
-  display: flex;
-  align-items: stretch;
-  gap: 3vw;
-  max-width: none;
-  width: max-content;
-  padding-inline: 6vw;
-  will-change: transform;
+@media (min-width: 1280px) and (min-height: 900px) and (prefers-reduced-motion: no-preference) {
+  #projects { padding-top: 3.5rem; }
+  #projects .section__head { align-items: center; margin-bottom: 1.25rem; }
+  .projects-viewport {
+    --project-width: min(1040px, 85vw);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .projects-viewport:focus-visible { outline-offset: -3px; }
+  .projects-track {
+    display: flex;
+    align-items: stretch;
+    gap: 3vw;
+    max-width: none;
+    width: max-content;
+    padding-inline: calc((100vw - var(--project-width)) / 2);
+  }
+  .project-panel {
+    flex: 0 0 var(--project-width);
+    width: var(--project-width);
+    min-height: min(62vh, 620px);
+    align-content: center;
+    scroll-snap-align: center;
+  }
+  .project-panel + .project-panel { margin-top: 0; }
+  .project { padding: 1.5rem 2rem; }
 }
-.is-horizontal .project-panel {
-  flex-shrink: 0;
-  width: min(1040px, 85vw);
-  margin: 0 !important;
-  min-height: min(62vh, 620px);
-  align-content: center;
-}
-.is-horizontal .project { padding: 1.5rem 2rem; }
-.is-horizontal .projects-dots { display: flex; padding-top: 0.65rem; }
 
 /* ---------- Timeline ---------- */
 .timeline {
@@ -882,6 +899,7 @@ html.anim .anim-hide { visibility: hidden; }
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  background: var(--final-bg);
   color: var(--final-fg);
 }
 .contact-final {
@@ -1037,15 +1055,23 @@ html.anim .anim-hide { visibility: hidden; }
 .sm-modal {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  padding: clamp(0.8rem, 3vw, 2rem);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--pad);
+  border: 0;
+  overflow: auto;
+  background: transparent;
 }
-.sm-modal[hidden] { display: none; }
+.sm-modal[open] { display: grid; align-items: safe center; justify-items: center; }
+html:has(.sm-modal[open]) { overflow: hidden; }
 .sm-modal__backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
+}
+.sm-modal::backdrop {
   background: rgba(8, 10, 18, 0.72);
   backdrop-filter: blur(6px);
   animation: sm-fade 0.25s ease;
@@ -1055,11 +1081,13 @@ html.anim .anim-hide { visibility: hidden; }
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  max-height: 92vh;
+  max-width: 100%;
+  background: var(--final-bg);
+  border-radius: var(--radius-sm);
   animation: sm-pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 @keyframes sm-fade { from { opacity: 0; } }
-@keyframes sm-pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes sm-pop { from { transform: translateY(16px) scale(0.98); } }
 
 .sm-modal__head {
   display: flex;
@@ -1082,10 +1110,10 @@ html.anim .anim-hide { visibility: hidden; }
 }
 .sm-modal__close:hover { background: rgba(255,255,255,0.22); }
 
-.sm-stage { display: grid; place-items: center; min-height: 0; }
+.sm-stage { display: grid; place-items: center; }
 .sm-phone {
   position: relative;
-  height: min(74vh, 640px);
+  height: min(74svh, 640px, calc((100vw - 2 * var(--pad)) * 713 / 412));
   aspect-ratio: 412 / 713;
   border: 3px solid #0c0f18;
   border-radius: 30px;
@@ -1093,14 +1121,27 @@ html.anim .anim-hide { visibility: hidden; }
   background: #fff;
   box-shadow: 0 30px 70px -20px rgba(0,0,0,0.7);
 }
-.sm-screen {
+.sm-screen, .sm-screen img {
   width: 100%;
   height: 100%;
+}
+.sm-screen img {
   object-fit: cover;
   object-position: top;
   display: block;
   -webkit-user-drag: none;
   user-select: none;
+}
+.sm-screen[hidden] { display: none; }
+.sm-status {
+  position: absolute;
+  inset: 50% 1rem auto;
+  transform: translateY(-50%);
+  margin: 0;
+  color: #131722;
+  text-align: center;
+  font-size: 0.875rem;
+  pointer-events: none;
 }
 .sm-hotspots { position: absolute; inset: 0; }
 .sm-hotspot {
@@ -1152,6 +1193,5 @@ html.anim .anim-hide { visibility: hidden; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .anim-hide { visibility: visible !important; }
   .marquee__track { transform: none !important; }
 }

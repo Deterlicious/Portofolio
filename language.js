@@ -10,9 +10,11 @@
     "about": "Tentang",
     "skills": "Keahlian",
     "projects": "Proyek",
+    "projectNavigation": "Pilih proyek",
     "experience": "Pengalaman",
     "contact": "Kontak",
     "themeLabel": "Ganti tema warna",
+    "languageButton": "EN / ID — Bahasa Indonesia",
     "heroLineOne": "Saya membuat aplikasi",
     "heroLineTwo": "untuk operasional bisnis.",
     "heroDescription": "Saya memulai dengan <strong>Kotlin</strong> dan <strong>Flutter</strong>, lalu merambah pengembangan web. Saya menangani aplikasi Flutter untuk platform POS dan ERP multitenan di bidang makanan dan minuman. Proyek web saya mencakup pemantauan aset, jadwal piket, dan presensi.",
@@ -133,7 +135,7 @@
     "bagiyukStack": "<strong>Teknologi:</strong> Next.js, TypeScript, PaddleOCR.js, Vitest, Playwright, serta Cloudflare Workers dengan OpenNext dan Wrangler.",
     "openLive": "Buka aplikasi ↗",
     "readCode": "Lihat kode ↗",
-    "signMasterOpenLabel": "Buka prototipe interaktif Sign Master",
+    "signMasterOpenLabel": "Coba prototipe · Sign Master",
     "signMasterTry": "Coba prototipe",
     "signMasterPreview": "tampilan aplikasi asli · ketuk untuk menjelajah",
     "signMasterMeta": "Proyek akhir Bangkit · Okt – Des 2024",
@@ -175,11 +177,13 @@
     "contactSubtitle": "// terbuka untuk pekerjaan mobile dan lepas",
     "contactLineOne": "Sedang membuat aplikasi seluler?",
     "contactLineTwo": "Silakan hubungi saya.",
-    "credits": "Dibuat dengan HTML, CSS, dan JavaScript. Animasi menggunakan GSAP dan Lenis.",
+    "credits": "Dibuat dengan HTML, CSS, dan JavaScript. Animasi menggunakan GSAP.",
     "signMasterDialog": "Prototipe interaktif Sign Master",
     "signMasterDialogSubtitle": "· prototipe antarmuka interaktif",
     "signMasterClose": "Tutup prototipe",
     "signMasterAlt": "Tampilan aplikasi Sign Master",
+    "signMasterLoading": "Memuat layar…",
+    "signMasterLoadError": "Layar gagal dimuat. Coba tombol Kembali atau Beranda.",
     "signMasterBack": "← Kembali",
     "signMasterHome": "⌂ Beranda",
     "signMasterHint": "Ketuk tombol untuk menjelajah antarmuka. API tidak aktif pada demo ini."
@@ -218,7 +222,6 @@
 
   toggle.addEventListener("click", () => {
     const language = root.lang === "id" ? "en" : "id";
-    document.dispatchEvent(new Event("portfolio:beforelanguagechange"));
     applyLanguage(language);
     try {
       localStorage.setItem(preference, language);
