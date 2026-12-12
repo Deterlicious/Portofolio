@@ -615,6 +615,23 @@ html.anim .anim-hide { visibility: hidden; }
 }
 .project__points strong { font-weight: 600; }
 
+.project--workflow { grid-template-areas: "body" "flow"; }
+.project--workflow .project__body { grid-area: body; }
+.project-flow {
+  grid-area: flow;
+  margin: 0;
+  padding: 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.project-flow figcaption { color: var(--accent); margin-bottom: 0.8rem; }
+.project-flow ol { margin: 0; padding-left: 1.7rem; }
+.project-flow li { padding-left: 0.2rem; font-size: 0.9rem; }
+.project-flow li + li { margin-top: 0.65rem; }
+.project-flow li::marker { color: var(--accent); font-family: var(--font-mono); }
+.project-flow span { display: block; color: var(--muted); }
+
 .tag {
   display: inline-flex;
   align-items: center;
@@ -938,6 +955,7 @@ html.anim .anim-hide { visibility: hidden; }
     grid-template-columns: 260px 1fr;
     align-items: center;
   }
+  .project--workflow { grid-template-areas: "flow body"; }
 
   .timeline__item {
     grid-template-columns: 160px 1fr;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aziz Nur Ashidiq — Mobile &amp; Web Developer</title>
-  <meta name="description" content="Ajis · Flutter and React developer. I own the Flutter client of a multi-tenant POS and ERP platform, and ship my own web apps: MakroKu and BagiYuk.">
+  <meta name="description" content="Aziz Nur Ashidiq (Ajis), mobile and web developer. I build Flutter business apps and web systems for asset monitoring, duty scheduling, and attendance.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
           <p class="hero__lede anim-hide">
             Built on <strong>Kotlin</strong> and <strong>Flutter</strong>, now shipping on the web too.
             By day I own the Flutter client of a multi-tenant POS and ERP platform for food and
-            beverage businesses. After hours I build and release my own web apps.
+            beverage businesses. My web work includes asset monitoring, duty scheduling, and attendance systems.
           </p>
           <div class="hero__cta anim-hide">
             <a class="btn btn--primary" data-magnetic href="#projects">See the work</a>
@@ -149,11 +149,10 @@
             is worse than no bill splitter.
           </p>
           <p>
-            I’m also learning what it takes to run a team, not just a codebase. On an international
-            internship with Infotact I lead three developers remotely, in English, on a no-code ETL tool
-            called StreamWeaver: I own the plan, the branch reviews, and the awkward job of chasing
-            blockers before they eat the timeline. On the side I’m finishing a bachelor’s in Information
-            Systems at Universitas Terbuka while working full-time.
+            On <strong>SIGMA</strong>, I built the frontend for a state asset monitoring system and trained
+            staff to use it. On <strong>SILAPONTI-KAMTIB</strong>, I took over a live duty scheduling and
+            attendance system and worked across the Laravel API, React apps, and production releases.
+            I’m also finishing a bachelor’s in Information Systems at Universitas Terbuka.
           </p>
         </div>
         <dl class="about__facts">
@@ -191,6 +190,7 @@
             <li class="chip chip--core">React</li>
             <li class="chip chip--core">Next.js</li>
             <li class="chip chip--core">TypeScript</li>
+            <li class="chip">PHP &amp; Laravel</li>
             <li class="chip">Vite</li>
             <li class="chip">Tailwind CSS</li>
             <li class="chip">JavaScript</li>
@@ -205,6 +205,7 @@
             <li class="chip">Reusable component library</li>
             <li class="chip">Responsive, mobile-first UI</li>
             <li class="chip">REST API integration</li>
+            <li class="chip">PostgreSQL</li>
             <li class="chip">Auth &amp; token refresh</li>
             <li class="chip">Multi-tenant scoping</li>
             <li class="chip">Role-based access</li>
@@ -221,6 +222,7 @@
             <li class="chip">Playwright</li>
             <li class="chip">Unit testing</li>
             <li class="chip">End-to-end testing</li>
+            <li class="chip">Docker Compose</li>
             <li class="chip">Cloudflare Workers</li>
             <li class="chip">Git &amp; GitHub</li>
           </ul>
@@ -252,7 +254,7 @@
       <div class="projects-viewport">
         <div class="projects-track">
 
-          <!-- Panel 1 -->
+          <!-- Tachyon Tech Labs -->
           <article class="project project-panel">
             <div class="project__device">
               <div class="mini-phone" aria-hidden="true">
@@ -293,7 +295,59 @@
             </div>
           </article>
 
-          <!-- Panel 2 -->
+          <!-- SIGMA -->
+          <article class="project project-panel project--workflow">
+            <div class="project__body">
+              <p class="project__meta mono">Lapas Narkotika Kelas IIA Kasongan</p>
+              <h3 class="project__title">SIGMA</h3>
+              <p class="project__problem">
+                A state asset monitoring app that connects inspections in the field with inventory management and reporting.
+              </p>
+              <ul class="project__points">
+                <li><strong>My role:</strong> frontend developer. I integrated the API, managed user sessions, and built navigation for four user roles.</li>
+                <li>Built mobile inspections with conditional validation, batch confirmations, and draft recovery scoped to the user account and asset.</li>
+                <li>Added searchable inventory with saved filters, dashboard summaries, Web Push reminders, and PDF previews for QR labels.</li>
+                <li>Verified workflows with Vitest and Playwright, supported production releases, trained staff, and wrote an illustrated user manual.</li>
+                <li><strong>Stack:</strong> Next.js, React, TypeScript, TanStack Query, Tailwind CSS.</li>
+              </ul>
+            </div>
+            <figure class="project-flow">
+              <figcaption class="mono">Asset inspection workflow</figcaption>
+              <ol>
+                <li><strong>Unit staff</strong><span>Scan a QR label and record findings</span></li>
+                <li><strong>Asset managers</strong><span>Review and follow up on issues</span></li>
+                <li><strong>Leadership</strong><span>Monitor asset condition and inspection progress</span></li>
+              </ol>
+            </figure>
+          </article>
+
+          <!-- SILAPONTI-KAMTIB -->
+          <article class="project project-panel project--workflow">
+            <div class="project__body">
+              <p class="project__meta mono">Internal system · Aug – Oct 2026</p>
+              <h3 class="project__title">SILAPONTI-KAMTIB</h3>
+              <p class="project__problem">
+                A duty scheduling and attendance system used by about 110 officers at an Indonesian correctional facility.
+              </p>
+              <ul class="project__points">
+                <li><strong>My role:</strong> full-stack developer. I took over the live system and became the primary contributor to the backend and admin web app.</li>
+                <li>Built queued WhatsApp reminders and reply-based attendance confirmations. Used database locks to keep QR kiosk scans and WhatsApp replies from overwriting each other.</li>
+                <li>Preserved historical rosters and officer statuses by date, generated official PDF reports, and kept personal identifiers out of TV and kiosk responses.</li>
+                <li>Maintained automated tests, supported Docker deployments, and restored WhatsApp reminders after a gateway compatibility outage.</li>
+                <li><strong>Stack:</strong> Laravel, PHP, React, TypeScript, PostgreSQL, Docker Compose, Nginx.</li>
+              </ul>
+            </div>
+            <figure class="project-flow">
+              <figcaption class="mono">Duty attendance workflow</figcaption>
+              <ol>
+                <li><strong>Schedule</strong><span>Set shifts and squads for each period</span></li>
+                <li><strong>Attendance</strong><span>Capture WhatsApp replies and kiosk scans</span></li>
+                <li><strong>Reporting</strong><span>Review attendance by date</span></li>
+              </ol>
+            </figure>
+          </article>
+
+          <!-- MakroKu -->
           <article class="project project-panel">
             <div class="project__device">
               <div class="mini-phone mini-phone--embed">
@@ -304,7 +358,7 @@
               <p class="project__mock-note mono">the real app · scroll it, try it</p>
             </div>
             <div class="project__body">
-              <p class="project__meta mono">SF Group internship · Jul 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
+              <p class="project__meta mono">Jul 2026 · <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>live</span></p>
               <h3 class="project__title">MakroKu</h3>
               <p class="project__problem">
                 A calorie and macro calculator for people who lift. It works out your basal metabolic
@@ -326,7 +380,7 @@
             </div>
           </article>
 
-          <!-- Panel 3 -->
+          <!-- BagiYuk -->
           <article class="project project-panel">
             <div class="project__device">
               <div class="mini-phone mini-phone--embed">
@@ -359,7 +413,7 @@
             </div>
           </article>
 
-          <!-- Panel 4 -->
+          <!-- Sign Master -->
           <article class="project project-panel">
             <div class="project__device">
               <button class="sm-launch" data-sm-open type="button" aria-haspopup="dialog" aria-label="Open the Sign Master interactive prototype">
@@ -392,7 +446,7 @@
             </div>
           </article>
 
-          <!-- Panel 5: GitHub CTA -->
+          <!-- GitHub CTA -->
           <article class="project-panel project-panel--more">
             <p class="mono project-panel__more-kicker">// and the rest</p>
             <a class="project-panel__more-link" data-magnetic href="https://github.com/Deterlicious" target="_blank" rel="noopener">
@@ -409,6 +463,8 @@
         <span class="projects-dot"></span>
         <span class="projects-dot"></span>
         <span class="projects-dot"></span>
+        <span class="projects-dot"></span>
+        <span class="projects-dot"></span>
       </div>
     </section>
 
@@ -420,17 +476,17 @@
       </div>
       <ol class="timeline">
         <li class="timeline__item">
-          <p class="timeline__when mono">Jul 2026 – now</p>
+          <p class="timeline__when mono">Project</p>
           <div>
-            <h3 class="timeline__what">Web Developer &amp; Team Lead · Infotact Solutions <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
-            <p class="timeline__detail">International remote internship, India, working in English. I lead a team of three: I write the project plan and weekly task split, run the GitHub repo and its reviews, and keep blockers moving. We are building <strong>StreamWeaver</strong>, a no-code ETL pipeline on the MERN stack that chews through large datasets with Node.js streams, a sandboxed JavaScript runner, MongoDB bulk writes, and a virtualized React table.</p>
+            <h3 class="timeline__what">Frontend Developer · SIGMA</h3>
+            <p class="timeline__detail">Developed the Next.js frontend for state asset monitoring at Lapas Narkotika Kelas IIA Kasongan, from mobile inspections and inventory dashboards through release verification and staff training.</p>
           </div>
         </li>
         <li class="timeline__item">
-          <p class="timeline__when mono">Jul 2026 – now</p>
+          <p class="timeline__when mono">Aug – Oct 2026</p>
           <div>
-            <h3 class="timeline__what">Web Developer Intern · SF Group <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>current</span></h3>
-            <p class="timeline__detail">Building web apps with AI-assisted, fast-iteration workflows. Shipped MakroKu, my first live web project, from design through implementation.</p>
+            <h3 class="timeline__what">Full-Stack Developer · SILAPONTI-KAMTIB</h3>
+            <p class="timeline__detail">Took over a live duty scheduling and attendance system, improving the Laravel API, React admin app, QR kiosk integration, and WhatsApp workflows.</p>
           </div>
         </li>
         <li class="timeline__item">
